@@ -8,9 +8,9 @@ Eine neue Installation ist ab dem ersten Start **sieben Tage vollständig nutzba
 
 ## Testlizenz anfordern
 
-Unter **Lizenz** (`/lizenz`) oder im Einrichtungsassistenten fordern Administratoren eine Testlizenz über 30 Tage an: Firma, Name und Mailadresse eintragen, die Lizenz kommt per Mail. Den Block aus der Mail fügen Sie wie jede andere Lizenz ein. Je Mailadresse gibt es eine Testlizenz. Sie enthält auch das [Kundenportal](kundenportal.html).
+Unter **Lizenz** (`/lizenz`) oder im Einrichtungsassistenten fordern Administratoren eine Testlizenz über 30 Tage an: Firma, Name und Mailadresse eintragen, die Lizenz kommt per Mail. Den Block aus der Mail fügen Sie wie jede andere Lizenz ein. Je Mailadresse gibt es eine Testlizenz. Sie enthält auch das [Kundenportal](kundenportal.html) und die [Schnittstelle](schnittstelle.html).
 
-Haben Sie bereits eine Lizenz ohne Kundenportal und möchten es testen, stellen wir Ihnen Ihre Lizenz mit einer befristeten Portal-Freischaltung neu aus. Sie spielen sie wie eine Verlängerung ein; unter **Administration → Kundenportal** steht, bis wann der Test läuft.
+Haben Sie bereits eine Lizenz ohne Kundenportal und möchten es testen, stellen wir Ihnen Ihre Lizenz mit einer befristeten Portal-Freischaltung neu aus. Sie spielen sie wie eine Verlängerung ein; unter **Administration → Kundenportal** steht, bis wann der Test läuft. Dasselbe gilt für die [Schnittstelle](schnittstelle.html) (API und MCP): Mit einer Volllizenz braucht sie einen eigenen Baustein; ohne ihn zeigt **Administration → Schnittstelle** „Ohne Lizenz“, und sie gibt kein Wissen heraus.
 
 ## Lizenz hinterlegen
 

@@ -24,5 +24,6 @@ Was dabei genau übertragen wird, steht unter [Was den Server verlässt](datenfl
 ## Weitere Einstellungen
 
 - **Markenschreibweisen** (unter **Prompts & Skills**) — wie Produkt- und Firmennamen geschrieben werden, damit die Aufbereitung sie nicht verändert.
+- **Mindestähnlichkeit der Schnittstelle** (bei der Bedeutungssuche) — ab welcher Ähnlichkeit die [Schnittstelle](schnittstelle.html) einen Treffer der Bedeutungssuche liefert; leer gilt der Wert des Chats.
 - **Nutzungsgrenzen** unter **Administration → Einstellungen** — KI-Aufrufe je Minute und Tag, gleichzeitige Aufrufe, Dateien und Datenmenge je Tag.
 - **Letzte Änderungen** (unter **Protokoll**) — das Protokoll aller Änderungen an diesen Einstellungen.

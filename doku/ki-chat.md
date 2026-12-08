@@ -15,6 +15,7 @@ Danach zeigt NETbrain einmal **Ihren Wiederherstellungscode**. Bewahren Sie ihn 
 
 - **Anbieter und Modell** wählen Sie oben im Chat aus dem, was Ihr Administrator freigegeben hat.
 - `Enter` sendet, `Umschalt` + `Enter` macht einen Zeilenumbruch.
+- Während die KI antwortet, bleibt das Eingabefeld frei. Eine abgeschickte Nachricht wartet über dem Feld und geht nach der Antwort von selbst hinaus; **Jetzt senden** stoppt die laufende Antwort und schickt sie sofort, das Kreuz holt sie zurück ins Feld.
 - Über **+** hängen Sie Dateien an (Bild, PDF oder Text, bis 10 MB, bis zu vier Bilder und vier Dateien je Nachricht), schalten die **Websuche** zu, diktieren oder wechseln zwischen den Modi **Antwort** und **Plan**.
 
 ## Firmenwissen und Vault einbeziehen

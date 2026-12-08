@@ -2,6 +2,40 @@
 
 Was sich mit jeder Version geändert hat. Steht unter **Status** ein Hinweis, lesen Sie ihn vor dem Update; wie das Update selbst abläuft, steht unter [Aktualisieren](aktualisieren.html).
 
+## NETbrain 0.7.1
+
+**Stand:** 8. Dezember 2026
+
+**Status:** Keine Eingriffe nötig.
+
+### Wissenspflege
+
+- **Ordnerstruktur mit Beschreibung.** Unter „Ordner“ legt die Wissenspflege Ordner an und beschreibt in einem Satz,
+  was hineingehört. Ordner ohne Seiten lassen sich dort wieder entfernen. Die Struktur liegt im Vault und ist damit
+  Teil der Sicherung.
+- **Struktur als JSON.** Die Ordnerstruktur lässt sich als JSON herunterladen und einlesen, ergänzend oder ersetzend.
+  Eine Beispieldatei zum Anpassen steht auf derselben Seite.
+- **Ordnervorschläge.** Ist eine Struktur angelegt, schlagen Eingang und Seitenbearbeitung deren Ordner samt
+  Beschreibung vor statt der allgemeinen Empfehlungen.
+
+### Schnittstelle
+
+- **Zielordner beim Einreichen.** Ein neuer Beitrag kann seinen Zielordner vorschlagen (Feld `ordner`). Der Eingang
+  belegt das Ordnerfeld damit vor; die Wissenspflege entscheidet weiterhin. Ein Ordner außerhalb des Bereichs oder
+  ohne Eintrag in Struktur und Bestand wird mit `ordner-unbekannt` abgewiesen.
+- **Ordnerliste mit Beschreibung.** Die Ordnerliste der Schnittstelle nennt auch leere Ordner der Struktur und ihre
+  Beschreibung, damit ein Agent den passenden Ordner wählen kann.
+- Nach einer Störung der Verbindung zu NETbrain prüft die Schnittstelle den Zustand nach fünf Sekunden erneut.
+
+### Für Administratoren
+
+- **Kopplung ohne Handgriff.** `install.sh mcp` trägt den Kopplungsschlüssel selbst in NETbrain ein. Weicht ein
+  bereits eingetragener Schlüssel ab oder kommt er aus der Umgebung, bleibt er unangetastet, und der Installer nennt
+  den nächsten Schritt.
+- Ist NETbrain noch nicht eingerichtet, sagt der Installer das, statt auf einen fehlenden Schlüssel zu zeigen.
+- Die Dokumentation beschreibt Ordnerstruktur, Kopplung und die Neuerungen aus 0.7.0 (Word, PowerPoint,
+  Sammelimport, Zugriffstoken).
+
 ## NETbrain 0.7.0
 
 **Stand:** 8. Dezember 2026

@@ -2,7 +2,7 @@
 
 > NETbrain ist eine Wissensplattform für Unternehmen von der NETFACTORY GmbH Internet Service (Fürstenau). Teams erfassen Firmenwissen, Kuratoren prüfen und geben es frei, alle finden es wieder – per Stichwortsuche ohne KI oder im KI-Chat. NETbrain läuft als Container auf dem Server des Kunden; der KI-Anbieter ist frei wählbar (eigenes Modell oder Cloud).
 
-Aktueller Stand: Version 0.7.0, Alpha in der Pilotphase. Sprache von Produkt und Dokumentation: Deutsch.
+Aktueller Stand: Version 0.7.1, Alpha in der Pilotphase. Sprache von Produkt und Dokumentation: Deutsch.
 
 ## Kurzfakten
 
@@ -27,7 +27,7 @@ Aktueller Stand: Version 0.7.0, Alpha in der Pilotphase. Sprache von Produkt und
 
 # NETbrain-Dokumentation
 
-Hier finden Sie alles, um NETbrain zu installieren, einzurichten, im Team zu nutzen und dauerhaft zu betreiben. Die Dokumentation beschreibt NETbrain 0.7.0.
+Hier finden Sie alles, um NETbrain zu installieren, einzurichten, im Team zu nutzen und dauerhaft zu betreiben. Die Dokumentation beschreibt NETbrain 0.7.1.
 
 <div class="karten">
 <a class="karte" href="installation.html"><b>In 45 Minuten startklar</b><span>Ein Befehl auf dem Server, danach führt ein Assistent im Browser durch die Einrichtung.</span></a>
@@ -137,7 +137,7 @@ Am Ende stehen das **Einrichtungs-Token** und die Adresse, unter der es weiterge
 Die Version steckt im Link:
 
 ```
-curl -fsSL https://getnetbrain.netfactory.de/install.sh@0.7.0 | sudo bash
+curl -fsSL https://getnetbrain.netfactory.de/install.sh@0.7.1 | sudo bash
 ```
 
 ### Proxy auf einem anderen Rechner
@@ -197,6 +197,8 @@ Alle im Verzeichnis `/opt/netbrain`:
 | `sudo ./install.sh token` | Einrichtungs-Token anzeigen, solange nicht eingerichtet |
 | `sudo ./install.sh logs` | Protokoll mitlesen, `Strg+C` beendet |
 | `sudo ./install.sh stop` / `start` | Anhalten und wieder starten |
+| `sudo ./install.sh portal` | [Kundenportal](kundenportal.html) einrichten oder aktualisieren |
+| `sudo ./install.sh mcp` | [Schnittstelle](schnittstelle.html) (API und MCP) einrichten oder aktualisieren |
 | `sudo ./install.sh` | Änderungen an der Compose-Datei übernehmen, Version aktualisieren |
 
 Einen Löschbefehl hat der Installer bewusst nicht.
@@ -338,12 +340,14 @@ Das Firmenwissen ist der gemeinsame Bestand Ihres Teams. Jeder darf lesen und ei
 
 - **Eigener Text** — getippt oder diktiert, sofern die Spracheingabe eingerichtet ist.
 - **Ein Link** — NETbrain ruft die Seite ab und bewahrt eine Kopie als Nachweis auf. Direkte Links auf PDF, Text oder Bilder gehen auch.
-- **Eine Datei** bis 10 MB: PDF, PNG, JPEG, WebP, TXT, MD oder CSV. Bildschirmfotos fügen Sie mit `Strg` + `V` ein.
+- **Eine Datei** bis 10 MB: PDF, Word (`.docx`), PowerPoint (`.pptx`), PNG, JPEG, WebP, TXT, MD oder CSV. Aus einer Präsentation kommen Text, Tabellen und Notizen je Folie; Bilder und Diagramme werden gezählt und im Hinweis genannt, nicht übernommen. Bildschirmfotos fügen Sie mit `Strg` + `V` ein.
 
 Dazu wählen Sie, wie es weitergeht:
 
 - **Aufbereiten lassen** — die KI formt aus dem Material eine Wissensseite mit Titel, Kurzfassung, Tags und Kategorie.
 - **Text bleibt, wie er ist** — nur Titel, Kurzfassung, Tags und Kategorie werden ergänzt.
+
+**Viele Dateien auf einmal** öffnet den Sammelimport für PDF, Word, PowerPoint und Textdateien: Jede Datei wird einzeln aufbereitet und landet ohne Vorschau bei der Wissenspflege, die Verarbeitung läuft auch bei geschlossener Seite weiter. Eine Datei, die schon wartet, im Eingang liegt oder als Anhang an einer Seite hängt, wird abgewiesen.
 
 Gescannte PDFs liest ein Modell als Bild (bis vier Seiten); Zahlen daraus bitte gegenlesen.
 
@@ -412,7 +416,7 @@ Die Wissenspflege hält das Firmenwissen verlässlich: Sie gibt Einreichungen fr
 
 Hier landen alle Einreichungen und Korrekturmeldungen. Je Beitrag sehen Sie den aufbereiteten Entwurf und daneben das **Ausgangsmaterial der Einreichung** zum Abgleich. Vor dem Veröffentlichen legen Sie fest:
 
-- **Titel** und **Zielordner** — neue Ordner werden angelegt,
+- **Titel** und **Zielordner** — neue Ordner werden angelegt; die Vorschlagsliste zeigt die Beschreibungen aus der [Ordnerstruktur](#ordnerstruktur), und ein Vorschlag des Einreichers ist vorbelegt,
 - **Tags**,
 - **Verantwortliche Person** und **Nächste fachliche Prüfung** (beides optional, aber empfohlen),
 - den **Inhalt**.
@@ -450,6 +454,26 @@ Auf jeder Wissensseite stehen neben dem Titel:
 - **Papierkorb** — **Wiederherstellen** legt eine Seite an ihren alten Platz zurück. **Endgültig löschen** entfernt sie unwiderruflich samt Vorversionen, Anhang und Quellkopie; zeigen noch Seiten auf sie, entfernen Sie diese Verweise dabei samt Text oder machen sie zu Text. **Papierkorb leeren** tut das für alle Einträge. Das Protokoll behält den Vorgang, Sicherungen enthalten die Seite bis zu ihrem Ablauf.
 
 Jede Änderung am Firmenwissen wird mit Person und Zeitpunkt protokolliert.
+
+## Ordnerstruktur
+
+Unter **Wissenspflege → Ordner** steht, welche Ordner es gibt und wofür jeder gedacht ist. Die Beschreibung hilft beim Veröffentlichen bei der Wahl des Zielordners; Programme an der [Schnittstelle](schnittstelle.html) lesen sie, um zu einem Beitrag den passenden Ordner vorzuschlagen.
+
+- **Beschreibung** je Ordner: ein Satz dazu, was hineingehört.
+- **Neuer Ordner**: Pfad und Beschreibung eintragen. Im Firmenwissen erscheint er mit der ersten Seite, die darin veröffentlicht wird.
+- **Entfernen** geht nur bei Ordnern ohne Seiten. Seiten verschiebt diese Liste nie.
+- **Als JSON austauschen**: Struktur oder ein Beispiel herunterladen, anpassen und wieder einlesen. Der Import ergänzt die Struktur oder ersetzt sie.
+
+```json
+{
+  "ordner": [
+    { "pfad": "Produkte", "beschreibung": "Was verkauft und eingeführt wird." },
+    { "pfad": "Produkte/Warenwirtschaft", "beschreibung": "Anleitungen und Lösungen zur Warenwirtschaft." }
+  ]
+}
+```
+
+Statt `pfad` geht auch die geschachtelte Form mit `name` und `unterordner`. Höchstens 300 Ordner, je Beschreibung 300 Zeichen.
 
 ## Kundenportal
 
@@ -508,6 +532,7 @@ Danach zeigt NETbrain einmal **Ihren Wiederherstellungscode**. Bewahren Sie ihn 
 
 - **Anbieter und Modell** wählen Sie oben im Chat aus dem, was Ihr Administrator freigegeben hat.
 - `Enter` sendet, `Umschalt` + `Enter` macht einen Zeilenumbruch.
+- Während die KI antwortet, bleibt das Eingabefeld frei. Eine abgeschickte Nachricht wartet über dem Feld und geht nach der Antwort von selbst hinaus; **Jetzt senden** stoppt die laufende Antwort und schickt sie sofort, das Kreuz holt sie zurück ins Feld.
 - Über **+** hängen Sie Dateien an (Bild, PDF oder Text, bis 10 MB, bis zu vier Bilder und vier Dateien je Nachricht), schalten die **Websuche** zu, diktieren oder wechseln zwischen den Modi **Antwort** und **Plan**.
 
 ## Firmenwissen und Vault einbeziehen
@@ -610,6 +635,7 @@ Was dabei genau übertragen wird, steht unter [Was den Server verlässt](datenfl
 ## Weitere Einstellungen
 
 - **Markenschreibweisen** (unter **Prompts & Skills**) — wie Produkt- und Firmennamen geschrieben werden, damit die Aufbereitung sie nicht verändert.
+- **Mindestähnlichkeit der Schnittstelle** (bei der Bedeutungssuche) — ab welcher Ähnlichkeit die [Schnittstelle](schnittstelle.html) einen Treffer der Bedeutungssuche liefert; leer gilt der Wert des Chats.
 - **Nutzungsgrenzen** unter **Administration → Einstellungen** — KI-Aufrufe je Minute und Tag, gleichzeitige Aufrufe, Dateien und Datenmenge je Tag.
 - **Letzte Änderungen** (unter **Protokoll**) — das Protokoll aller Änderungen an diesen Einstellungen.
 
@@ -747,12 +773,13 @@ Der Installer legt `mcp-compose.yml` und den Kopplungsschlüssel in `mcp.env` an
 
 ## Mit NETbrain koppeln
 
-Am Ende nennt der Installer, was noch fehlt. Beim ersten Mal:
+Den Kopplungsschlüssel trägt der Installer selbst in NETbrain ein. Es bleibt:
 
 1. In NETbrain **Administration → Schnittstelle** öffnen.
-2. Den angezeigten Kopplungsschlüssel unter **Schlüssel eintragen** einfügen.
-3. Unter **Bereich** die Ordner ankreuzen, die die Schnittstelle herausgeben darf, und **Bereich speichern**.
-4. **Schnittstelle einschalten** ankreuzen, die Hinweise lesen und bestätigen, **Speichern**.
+2. Unter **Bereich** die Ordner ankreuzen, die die Schnittstelle herausgeben darf, und **Bereich speichern**.
+3. **Schnittstelle einschalten** ankreuzen, die Hinweise lesen und bestätigen, **Speichern**.
+
+Steht in NETbrain schon ein anderer Schlüssel, lässt der Installer ihn stehen und meldet das; dann gleichen Sie ihn unter **Schlüssel eintragen** mit `MCP_KEY` aus `mcp.env` ab. Dasselbe gilt für ein NETbrain vor Version 0.7.1.
 
 `sudo /opt/netbrain/install.sh status` zeigt danach für die Schnittstelle `"netbrain":"erreichbar"`. Die übrigen Werte: `abgelehnt` — der Schlüssel fehlt in NETbrain oder stimmt nicht überein; `abgeschaltet` — Schalter aus, Hinweise nicht bestätigt oder Baustein nicht lizenziert; `nicht-erreichbar` — NETbrain antwortet nicht; bei eingeschränkten Hostnamen (`NETBRAIN_ALLOWED_HOSTS`) steht das auch da, solange der Schlüssel in NETbrain fehlt.
 
@@ -803,7 +830,7 @@ curl -sS -H "Authorization: Bearer <token>" -H "Content-Type: application/json" 
   -d '{"frage":"Wie läuft die Urlaubsfreigabe?"}' https://<ihre-adresse>/api/v1/suche
 ```
 
-Der MCP-Server bietet fünf Werkzeuge zum Lesen: suchen, Seite lesen, Seiten, Ordner und Schlagwörter auflisten. Die REST-API bietet dasselbe unter `suche`, `seiten`, `ordner`, `tags` und `ich`; `ich` nennt auch die Ordner, die für das Token gelten. Mit dem Recht zum Einreichen kommen zwei Werkzeuge und die Adresse `einreichungen` hinzu, siehe [Beiträge einreichen](#beitraege-einreichen). Je Konto gelten 120 Anfragen pro Minute.
+Der MCP-Server bietet fünf Werkzeuge zum Lesen: suchen, Seite lesen, Seiten, Ordner und Schlagwörter auflisten. Die REST-API bietet dasselbe unter `suche`, `seiten`, `ordner`, `tags` und `ich`; `ich` nennt auch die Ordner, die für das Token gelten. Die Ordnerliste nennt je Ordner die Beschreibung aus der [Ordnerstruktur](wissenspflege.html#ordnerstruktur), auch für Ordner, in denen noch keine Seite liegt. Mit dem Recht zum Einreichen kommen zwei Werkzeuge und die Adresse `einreichungen` hinzu, siehe [Beiträge einreichen](#beitraege-einreichen). Je Konto gelten 120 Anfragen pro Minute.
 
 Angemeldet wird ausschließlich mit Zugriffstoken, nicht mit OAuth. Trägt ein Dienst ein Token für eine ganze Organisation ein, statt je Person, arbeiten dort alle Nutzer mit diesem einen Token.
 
@@ -820,13 +847,14 @@ Ein Programm mit dem Recht zum Einreichen legt fertige Beiträge in den Eingang.
 - **Erst suchen, dann einreichen.** Gibt es zu einer neuen Seite schon ähnliche, schreibt NETbrain nichts und nennt sie in der Antwort. Das Programm reicht dann zur passenden Seite ein oder wiederholt den Aufruf mit `trotzdemNeu`.
 - **Nichts doppelt.** Derselbe Beleg desselben Kontos und ein textgleicher Beitrag werden abgewiesen, solange der erste im Eingang wartet (409 `schon-eingereicht`).
 - **Herkunft am Beitrag.** In der Wissensprüfung stehen Kanal, Name des Tokens und der Beleg, etwa die Ticketnummer. Einreicher ist das Konto, dem das Token gehört; für die Freigabe gelten dieselben Regeln wie für dessen eigene Beiträge.
+- **Zielordner als Vorschlag.** Eine neue Seite kann mit `ordner` einen Ordner aus der Ordnerliste nennen. Die Wissenspflege sieht ihn vorbelegt und kann ihn ändern. Einen Ordner, den es im Bereich des Tokens nicht gibt, weist NETbrain ab (404 `ordner-unbekannt`).
 - **Grenzen.** Je Konto 30 Einreichungen pro Stunde, je Beitrag 40 000 Zeichen.
 
 ### Mit dem MCP-Server
 
 Hat das Token das Recht, listet der MCP-Server zwei weitere Werkzeuge:
 
-- `beitrag_einreichen` — reicht einen Beitrag ein. Pflicht ist `text`; dazu `titel` für eine neue Seite oder `seite` für eine bestehende, auf Wunsch `art`, `kurzfassung`, `tags`, `beleg` und `trotzdem_neu`.
+- `beitrag_einreichen` — reicht einen Beitrag ein. Pflicht ist `text`; dazu `titel` für eine neue Seite oder `seite` für eine bestehende, auf Wunsch `art`, `kurzfassung`, `tags`, `beleg`, `ordner` und `trotzdem_neu`.
 - `einreichungen_auflisten` — zeigt die eigenen Einreichungen mit Stand: wartet, veröffentlicht, übernommen oder abgelehnt, bei einer Ablehnung mit Grund.
 
 ### Mit der REST-API
@@ -842,6 +870,7 @@ Hat das Token das Recht, listet der MCP-Server zwei weitere Werkzeuge:
 | `kurzfassung` | Optional, eine Zeile. |
 | `tags` | Optional, höchstens 12; nur bei einer neuen Seite. |
 | `beleg` | Optional, Verweis auf den Anlass, höchstens 100 Zeichen. |
+| `ordner` | Optional, nur bei einer neuen Seite: vorgeschlagener Ordner, ein `pfad` aus `GET /api/v1/ordner`. |
 | `trotzdemNeu` | `true` reicht eine neue Seite ein, obwohl es ähnliche gibt. |
 
 ```
@@ -944,9 +973,9 @@ Eine neue Installation ist ab dem ersten Start **sieben Tage vollständig nutzba
 
 ## Testlizenz anfordern
 
-Unter **Lizenz** (`/lizenz`) oder im Einrichtungsassistenten fordern Administratoren eine Testlizenz über 30 Tage an: Firma, Name und Mailadresse eintragen, die Lizenz kommt per Mail. Den Block aus der Mail fügen Sie wie jede andere Lizenz ein. Je Mailadresse gibt es eine Testlizenz. Sie enthält auch das [Kundenportal](kundenportal.html).
+Unter **Lizenz** (`/lizenz`) oder im Einrichtungsassistenten fordern Administratoren eine Testlizenz über 30 Tage an: Firma, Name und Mailadresse eintragen, die Lizenz kommt per Mail. Den Block aus der Mail fügen Sie wie jede andere Lizenz ein. Je Mailadresse gibt es eine Testlizenz. Sie enthält auch das [Kundenportal](kundenportal.html) und die [Schnittstelle](schnittstelle.html).
 
-Haben Sie bereits eine Lizenz ohne Kundenportal und möchten es testen, stellen wir Ihnen Ihre Lizenz mit einer befristeten Portal-Freischaltung neu aus. Sie spielen sie wie eine Verlängerung ein; unter **Administration → Kundenportal** steht, bis wann der Test läuft.
+Haben Sie bereits eine Lizenz ohne Kundenportal und möchten es testen, stellen wir Ihnen Ihre Lizenz mit einer befristeten Portal-Freischaltung neu aus. Sie spielen sie wie eine Verlängerung ein; unter **Administration → Kundenportal** steht, bis wann der Test läuft. Dasselbe gilt für die [Schnittstelle](schnittstelle.html) (API und MCP): Mit einer Volllizenz braucht sie einen eigenen Baustein; ohne ihn zeigt **Administration → Schnittstelle** „Ohne Lizenz“, und sie gibt kein Wissen heraus.
 
 ## Lizenz hinterlegen
 
@@ -1093,12 +1122,14 @@ NETbrain sichert sich selbst: täglich, verschlüsselt und mit anschließender P
 
 Eine Sicherung ist eine einzelne, mit AES-256-GCM verschlüsselte Datei (`.nbk`). Sie enthält:
 
-- den Wissensbestand samt Anhängen,
+- den Wissensbestand samt Anhängen und Ordnerstruktur,
 - die Benutzerkonten,
 - die Chat-Daten samt Anhängen (sie sind zusätzlich Ende-zu-Ende-verschlüsselt),
 - die KI-Freigaben,
 - die Freigaben für das Kundenportal,
 - ein eigenes Logo.
+
+Nicht enthalten sind die Einstellungen der [Schnittstelle](schnittstelle.html) und die Zugriffstoken: Nach einer Wiederherstellung auf einem neuen Server koppeln Sie die Schnittstelle neu, und die Konten stellen neue Token aus.
 
 Alles liegt in einem Bündel, weil die Teile zusammengehören: Die Chat-Schlüssel eines Kontos sind mit dessen Passwort verpackt. Ein Bündel aus verschiedenen Zeitpunkten wäre teilweise unlesbar.
 
@@ -1200,12 +1231,12 @@ sudo docker compose -f netbrain-compose.yml exec netbrain node scripts/backup.mj
 sudo ./install.sh
 ```
 
-Der Installer erkennt die vorhandene Installation, lässt die Daten stehen und wartet, bis die Anpassungen am Bestand durch sind. Ihre `netbrain-compose.yml` bleibt unverändert. Während der Bestand angepasst wird, meldet `sudo ./install.sh status` den Zustand `migriert` — das ist normal.
+Der Installer erkennt die vorhandene Installation, lässt die Daten stehen und wartet, bis die Anpassungen am Bestand durch sind. Ihre `netbrain-compose.yml` bleibt unverändert. Kundenportal und Schnittstelle werden mit aktualisiert, wenn sie eingerichtet sind. Während der Bestand angepasst wird, meldet `sudo ./install.sh status` den Zustand `migriert` — das ist normal.
 
 Eine bestimmte Version installieren Sie mit dem versionierten Link:
 
 ```
-curl -fsSL https://getnetbrain.netfactory.de/install.sh@0.7.0 | sudo bash
+curl -fsSL https://getnetbrain.netfactory.de/install.sh@0.7.1 | sudo bash
 ```
 
 ## Zurück auf die Vorversion
@@ -1285,7 +1316,7 @@ Je Endpunkt ein Monitor:
 
 Für einen Verlauf der Belegung nehmen Sie den Typ „HTTP(s) – Json Query“ mit dem Ausdruck `daten.prozent` und der Bedingung „kleiner als 90“.
 
-Für das Kundenportal selbst ein eigener Monitor auf `https://<portal-adresse>/health`.
+Für das Kundenportal selbst ein eigener Monitor auf `https://<portal-adresse>/health`. Die [Schnittstelle](schnittstelle.html) hat denselben Endpunkt: `https://<schnittstellen-adresse>/health` nennt unter `netbrain`, ob sie NETbrain erreicht (`erreichbar`).
 
 ## Was bewusst fehlt
 
@@ -1521,6 +1552,8 @@ Am Ende steht die Antwort der Selbstprüfung:
 - **migriert** — der Bestand wird nach einem Update angepasst. Abwarten.
 - **nicht bereit** — die Einzelprüfungen daneben nennen die Ursache, meist ein nicht beschreibbares `/data`.
 
+Ist die Schnittstelle eingerichtet, folgt ihre eigene Zeile; die Werte hinter `netbrain` erklärt [Schnittstelle → Mit NETbrain koppeln](schnittstelle.html).
+
 ## Bevor Sie uns schreiben
 
 Schicken Sie bitte diese beiden Ausgaben mit; sie beantworten die meisten Rückfragen vorweg:
@@ -1539,6 +1572,40 @@ Die letzten Zeilen des Protokolls genügen, `Strg` + `C` beendet die Ausgabe. Un
 # Versionshinweise
 
 Was sich mit jeder Version geändert hat. Steht unter **Status** ein Hinweis, lesen Sie ihn vor dem Update; wie das Update selbst abläuft, steht unter [Aktualisieren](aktualisieren.html).
+
+## NETbrain 0.7.1
+
+**Stand:** 8. Dezember 2026
+
+**Status:** Keine Eingriffe nötig.
+
+### Wissenspflege
+
+- **Ordnerstruktur mit Beschreibung.** Unter „Ordner“ legt die Wissenspflege Ordner an und beschreibt in einem Satz,
+  was hineingehört. Ordner ohne Seiten lassen sich dort wieder entfernen. Die Struktur liegt im Vault und ist damit
+  Teil der Sicherung.
+- **Struktur als JSON.** Die Ordnerstruktur lässt sich als JSON herunterladen und einlesen, ergänzend oder ersetzend.
+  Eine Beispieldatei zum Anpassen steht auf derselben Seite.
+- **Ordnervorschläge.** Ist eine Struktur angelegt, schlagen Eingang und Seitenbearbeitung deren Ordner samt
+  Beschreibung vor statt der allgemeinen Empfehlungen.
+
+### Schnittstelle
+
+- **Zielordner beim Einreichen.** Ein neuer Beitrag kann seinen Zielordner vorschlagen (Feld `ordner`). Der Eingang
+  belegt das Ordnerfeld damit vor; die Wissenspflege entscheidet weiterhin. Ein Ordner außerhalb des Bereichs oder
+  ohne Eintrag in Struktur und Bestand wird mit `ordner-unbekannt` abgewiesen.
+- **Ordnerliste mit Beschreibung.** Die Ordnerliste der Schnittstelle nennt auch leere Ordner der Struktur und ihre
+  Beschreibung, damit ein Agent den passenden Ordner wählen kann.
+- Nach einer Störung der Verbindung zu NETbrain prüft die Schnittstelle den Zustand nach fünf Sekunden erneut.
+
+### Für Administratoren
+
+- **Kopplung ohne Handgriff.** `install.sh mcp` trägt den Kopplungsschlüssel selbst in NETbrain ein. Weicht ein
+  bereits eingetragener Schlüssel ab oder kommt er aus der Umgebung, bleibt er unangetastet, und der Installer nennt
+  den nächsten Schritt.
+- Ist NETbrain noch nicht eingerichtet, sagt der Installer das, statt auf einen fehlenden Schlüssel zu zeigen.
+- Die Dokumentation beschreibt Ordnerstruktur, Kopplung und die Neuerungen aus 0.7.0 (Word, PowerPoint,
+  Sammelimport, Zugriffstoken).
 
 ## NETbrain 0.7.0
 

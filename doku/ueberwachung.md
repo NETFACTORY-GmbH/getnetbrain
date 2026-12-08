@@ -63,7 +63,7 @@ Je Endpunkt ein Monitor:
 
 Für einen Verlauf der Belegung nehmen Sie den Typ „HTTP(s) – Json Query“ mit dem Ausdruck `daten.prozent` und der Bedingung „kleiner als 90“.
 
-Für das Kundenportal selbst ein eigener Monitor auf `https://<portal-adresse>/health`.
+Für das Kundenportal selbst ein eigener Monitor auf `https://<portal-adresse>/health`. Die [Schnittstelle](schnittstelle.html) hat denselben Endpunkt: `https://<schnittstellen-adresse>/health` nennt unter `netbrain`, ob sie NETbrain erreicht (`erreichbar`).
 
 ## Was bewusst fehlt
 

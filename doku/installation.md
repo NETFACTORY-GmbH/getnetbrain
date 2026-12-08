@@ -19,7 +19,7 @@ Am Ende stehen das **Einrichtungs-Token** und die Adresse, unter der es weiterge
 Die Version steckt im Link:
 
 ```
-curl -fsSL https://getnetbrain.netfactory.de/install.sh@0.7.0 | sudo bash
+curl -fsSL https://getnetbrain.netfactory.de/install.sh@0.7.1 | sudo bash
 ```
 
 ### Proxy auf einem anderen Rechner
@@ -79,6 +79,8 @@ Alle im Verzeichnis `/opt/netbrain`:
 | `sudo ./install.sh token` | Einrichtungs-Token anzeigen, solange nicht eingerichtet |
 | `sudo ./install.sh logs` | Protokoll mitlesen, `Strg+C` beendet |
 | `sudo ./install.sh stop` / `start` | Anhalten und wieder starten |
+| `sudo ./install.sh portal` | [Kundenportal](kundenportal.html) einrichten oder aktualisieren |
+| `sudo ./install.sh mcp` | [Schnittstelle](schnittstelle.html) (API und MCP) einrichten oder aktualisieren |
 | `sudo ./install.sh` | Änderungen an der Compose-Datei übernehmen, Version aktualisieren |
 
 Einen Löschbefehl hat der Installer bewusst nicht.

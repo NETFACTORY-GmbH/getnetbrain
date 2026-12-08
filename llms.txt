@@ -2,7 +2,7 @@
 
 > NETbrain ist eine Wissensplattform für Unternehmen von der NETFACTORY GmbH Internet Service (Fürstenau). Teams erfassen Firmenwissen, Kuratoren prüfen und geben es frei, alle finden es wieder – per Stichwortsuche ohne KI oder im KI-Chat. NETbrain läuft als Container auf dem Server des Kunden; der KI-Anbieter ist frei wählbar (eigenes Modell oder Cloud).
 
-Aktueller Stand: Version 0.7.0, Alpha in der Pilotphase. Sprache von Produkt und Dokumentation: Deutsch.
+Aktueller Stand: Version 0.7.1, Alpha in der Pilotphase. Sprache von Produkt und Dokumentation: Deutsch.
 
 ## Kurzfakten
 
@@ -49,7 +49,7 @@ Aktueller Stand: Version 0.7.0, Alpha in der Pilotphase. Sprache von Produkt und
 - [Reverse-Proxy](https://getnetbrain.netfactory.de/doku/reverse-proxy.md): Acht Anforderungen an den Reverse-Proxy vor NETbrain, mit vollständigem nginx-Beispiel.
 - [Sicherung und Wiederherstellung](https://getnetbrain.netfactory.de/doku/sicherung.md): Wie NETbrain verschlüsselt sichert, wie Sie Sicherungen vom Server holen und im Ernstfall zurückspielen.
 - [Aktualisieren](https://getnetbrain.netfactory.de/doku/aktualisieren.md): NETbrain-Updates mit einem Klick im Browser oder von Hand auf dem Server.
-- [Überwachung](https://getnetbrain.netfactory.de/doku/ueberwachung.md): Endpunkte für Uptime Kuma und andere Monitore — Erreichbarkeit, Speicherplatz, Sicherung, Lizenz und Kundenportal.
+- [Überwachung](https://getnetbrain.netfactory.de/doku/ueberwachung.md): Endpunkte für Uptime Kuma und andere Monitore — Erreichbarkeit, Speicherplatz, Sicherung, Lizenz, Kundenportal und Schnittstelle.
 - [Kubernetes und App-Plattformen](https://getnetbrain.netfactory.de/doku/plattform.md): Was eine Kubernetes- oder App-Plattform bereitstellen muss, damit Kunden NETbrain und das Kundenportal per Knopfdruck starten.
 - [Was den Server verlässt](https://getnetbrain.netfactory.de/doku/datenfluss.md): Welche Daten NETbrain an wen überträgt — für Ihre Datenschutzprüfung.
 

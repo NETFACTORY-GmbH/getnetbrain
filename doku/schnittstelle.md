@@ -32,12 +32,13 @@ Der Installer legt `mcp-compose.yml` und den Kopplungsschlüssel in `mcp.env` an
 
 ## Mit NETbrain koppeln
 
-Am Ende nennt der Installer, was noch fehlt. Beim ersten Mal:
+Den Kopplungsschlüssel trägt der Installer selbst in NETbrain ein. Es bleibt:
 
 1. In NETbrain **Administration → Schnittstelle** öffnen.
-2. Den angezeigten Kopplungsschlüssel unter **Schlüssel eintragen** einfügen.
-3. Unter **Bereich** die Ordner ankreuzen, die die Schnittstelle herausgeben darf, und **Bereich speichern**.
-4. **Schnittstelle einschalten** ankreuzen, die Hinweise lesen und bestätigen, **Speichern**.
+2. Unter **Bereich** die Ordner ankreuzen, die die Schnittstelle herausgeben darf, und **Bereich speichern**.
+3. **Schnittstelle einschalten** ankreuzen, die Hinweise lesen und bestätigen, **Speichern**.
+
+Steht in NETbrain schon ein anderer Schlüssel, lässt der Installer ihn stehen und meldet das; dann gleichen Sie ihn unter **Schlüssel eintragen** mit `MCP_KEY` aus `mcp.env` ab. Dasselbe gilt für ein NETbrain vor Version 0.7.1.
 
 `sudo /opt/netbrain/install.sh status` zeigt danach für die Schnittstelle `"netbrain":"erreichbar"`. Die übrigen Werte: `abgelehnt` — der Schlüssel fehlt in NETbrain oder stimmt nicht überein; `abgeschaltet` — Schalter aus, Hinweise nicht bestätigt oder Baustein nicht lizenziert; `nicht-erreichbar` — NETbrain antwortet nicht; bei eingeschränkten Hostnamen (`NETBRAIN_ALLOWED_HOSTS`) steht das auch da, solange der Schlüssel in NETbrain fehlt.
 
@@ -88,7 +89,7 @@ curl -sS -H "Authorization: Bearer <token>" -H "Content-Type: application/json" 
   -d '{"frage":"Wie läuft die Urlaubsfreigabe?"}' https://<ihre-adresse>/api/v1/suche
 ```
 
-Der MCP-Server bietet fünf Werkzeuge zum Lesen: suchen, Seite lesen, Seiten, Ordner und Schlagwörter auflisten. Die REST-API bietet dasselbe unter `suche`, `seiten`, `ordner`, `tags` und `ich`; `ich` nennt auch die Ordner, die für das Token gelten. Mit dem Recht zum Einreichen kommen zwei Werkzeuge und die Adresse `einreichungen` hinzu, siehe [Beiträge einreichen](#beitraege-einreichen). Je Konto gelten 120 Anfragen pro Minute.
+Der MCP-Server bietet fünf Werkzeuge zum Lesen: suchen, Seite lesen, Seiten, Ordner und Schlagwörter auflisten. Die REST-API bietet dasselbe unter `suche`, `seiten`, `ordner`, `tags` und `ich`; `ich` nennt auch die Ordner, die für das Token gelten. Die Ordnerliste nennt je Ordner die Beschreibung aus der [Ordnerstruktur](wissenspflege.html#ordnerstruktur), auch für Ordner, in denen noch keine Seite liegt. Mit dem Recht zum Einreichen kommen zwei Werkzeuge und die Adresse `einreichungen` hinzu, siehe [Beiträge einreichen](#beitraege-einreichen). Je Konto gelten 120 Anfragen pro Minute.
 
 Angemeldet wird ausschließlich mit Zugriffstoken, nicht mit OAuth. Trägt ein Dienst ein Token für eine ganze Organisation ein, statt je Person, arbeiten dort alle Nutzer mit diesem einen Token.
 
@@ -105,13 +106,14 @@ Ein Programm mit dem Recht zum Einreichen legt fertige Beiträge in den Eingang.
 - **Erst suchen, dann einreichen.** Gibt es zu einer neuen Seite schon ähnliche, schreibt NETbrain nichts und nennt sie in der Antwort. Das Programm reicht dann zur passenden Seite ein oder wiederholt den Aufruf mit `trotzdemNeu`.
 - **Nichts doppelt.** Derselbe Beleg desselben Kontos und ein textgleicher Beitrag werden abgewiesen, solange der erste im Eingang wartet (409 `schon-eingereicht`).
 - **Herkunft am Beitrag.** In der Wissensprüfung stehen Kanal, Name des Tokens und der Beleg, etwa die Ticketnummer. Einreicher ist das Konto, dem das Token gehört; für die Freigabe gelten dieselben Regeln wie für dessen eigene Beiträge.
+- **Zielordner als Vorschlag.** Eine neue Seite kann mit `ordner` einen Ordner aus der Ordnerliste nennen. Die Wissenspflege sieht ihn vorbelegt und kann ihn ändern. Einen Ordner, den es im Bereich des Tokens nicht gibt, weist NETbrain ab (404 `ordner-unbekannt`).
 - **Grenzen.** Je Konto 30 Einreichungen pro Stunde, je Beitrag 40 000 Zeichen.
 
 ### Mit dem MCP-Server
 
 Hat das Token das Recht, listet der MCP-Server zwei weitere Werkzeuge:
 
-- `beitrag_einreichen` — reicht einen Beitrag ein. Pflicht ist `text`; dazu `titel` für eine neue Seite oder `seite` für eine bestehende, auf Wunsch `art`, `kurzfassung`, `tags`, `beleg` und `trotzdem_neu`.
+- `beitrag_einreichen` — reicht einen Beitrag ein. Pflicht ist `text`; dazu `titel` für eine neue Seite oder `seite` für eine bestehende, auf Wunsch `art`, `kurzfassung`, `tags`, `beleg`, `ordner` und `trotzdem_neu`.
 - `einreichungen_auflisten` — zeigt die eigenen Einreichungen mit Stand: wartet, veröffentlicht, übernommen oder abgelehnt, bei einer Ablehnung mit Grund.
 
 ### Mit der REST-API
@@ -127,6 +129,7 @@ Hat das Token das Recht, listet der MCP-Server zwei weitere Werkzeuge:
 | `kurzfassung` | Optional, eine Zeile. |
 | `tags` | Optional, höchstens 12; nur bei einer neuen Seite. |
 | `beleg` | Optional, Verweis auf den Anlass, höchstens 100 Zeichen. |
+| `ordner` | Optional, nur bei einer neuen Seite: vorgeschlagener Ordner, ein `pfad` aus `GET /api/v1/ordner`. |
 | `trotzdemNeu` | `true` reicht eine neue Seite ein, obwohl es ähnliche gibt. |
 
 ```

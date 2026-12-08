@@ -8,12 +8,14 @@ Das Firmenwissen ist der gemeinsame Bestand Ihres Teams. Jeder darf lesen und ei
 
 - **Eigener Text** — getippt oder diktiert, sofern die Spracheingabe eingerichtet ist.
 - **Ein Link** — NETbrain ruft die Seite ab und bewahrt eine Kopie als Nachweis auf. Direkte Links auf PDF, Text oder Bilder gehen auch.
-- **Eine Datei** bis 10 MB: PDF, PNG, JPEG, WebP, TXT, MD oder CSV. Bildschirmfotos fügen Sie mit `Strg` + `V` ein.
+- **Eine Datei** bis 10 MB: PDF, Word (`.docx`), PowerPoint (`.pptx`), PNG, JPEG, WebP, TXT, MD oder CSV. Aus einer Präsentation kommen Text, Tabellen und Notizen je Folie; Bilder und Diagramme werden gezählt und im Hinweis genannt, nicht übernommen. Bildschirmfotos fügen Sie mit `Strg` + `V` ein.
 
 Dazu wählen Sie, wie es weitergeht:
 
 - **Aufbereiten lassen** — die KI formt aus dem Material eine Wissensseite mit Titel, Kurzfassung, Tags und Kategorie.
 - **Text bleibt, wie er ist** — nur Titel, Kurzfassung, Tags und Kategorie werden ergänzt.
+
+**Viele Dateien auf einmal** öffnet den Sammelimport für PDF, Word, PowerPoint und Textdateien: Jede Datei wird einzeln aufbereitet und landet ohne Vorschau bei der Wissenspflege, die Verarbeitung läuft auch bei geschlossener Seite weiter. Eine Datei, die schon wartet, im Eingang liegt oder als Anhang an einer Seite hängt, wird abgewiesen.
 
 Gescannte PDFs liest ein Modell als Bild (bis vier Seiten); Zahlen daraus bitte gegenlesen.
 

@@ -23,12 +23,12 @@ sudo docker compose -f netbrain-compose.yml exec netbrain node scripts/backup.mj
 sudo ./install.sh
 ```
 
-Der Installer erkennt die vorhandene Installation, lässt die Daten stehen und wartet, bis die Anpassungen am Bestand durch sind. Ihre `netbrain-compose.yml` bleibt unverändert. Während der Bestand angepasst wird, meldet `sudo ./install.sh status` den Zustand `migriert` — das ist normal.
+Der Installer erkennt die vorhandene Installation, lässt die Daten stehen und wartet, bis die Anpassungen am Bestand durch sind. Ihre `netbrain-compose.yml` bleibt unverändert. Kundenportal und Schnittstelle werden mit aktualisiert, wenn sie eingerichtet sind. Während der Bestand angepasst wird, meldet `sudo ./install.sh status` den Zustand `migriert` — das ist normal.
 
 Eine bestimmte Version installieren Sie mit dem versionierten Link:
 
 ```
-curl -fsSL https://getnetbrain.netfactory.de/install.sh@0.7.0 | sudo bash
+curl -fsSL https://getnetbrain.netfactory.de/install.sh@0.7.1 | sudo bash
 ```
 
 ## Zurück auf die Vorversion

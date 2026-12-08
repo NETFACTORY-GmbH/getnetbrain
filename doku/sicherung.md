@@ -6,12 +6,14 @@ NETbrain sichert sich selbst: täglich, verschlüsselt und mit anschließender P
 
 Eine Sicherung ist eine einzelne, mit AES-256-GCM verschlüsselte Datei (`.nbk`). Sie enthält:
 
-- den Wissensbestand samt Anhängen,
+- den Wissensbestand samt Anhängen und Ordnerstruktur,
 - die Benutzerkonten,
 - die Chat-Daten samt Anhängen (sie sind zusätzlich Ende-zu-Ende-verschlüsselt),
 - die KI-Freigaben,
 - die Freigaben für das Kundenportal,
 - ein eigenes Logo.
+
+Nicht enthalten sind die Einstellungen der [Schnittstelle](schnittstelle.html) und die Zugriffstoken: Nach einer Wiederherstellung auf einem neuen Server koppeln Sie die Schnittstelle neu, und die Konten stellen neue Token aus.
 
 Alles liegt in einem Bündel, weil die Teile zusammengehören: Die Chat-Schlüssel eines Kontos sind mit dessen Passwort verpackt. Ein Bündel aus verschiedenen Zeitpunkten wäre teilweise unlesbar.
 

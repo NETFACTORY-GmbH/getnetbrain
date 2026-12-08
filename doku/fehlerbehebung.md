@@ -41,6 +41,8 @@ Am Ende steht die Antwort der Selbstprüfung:
 - **migriert** — der Bestand wird nach einem Update angepasst. Abwarten.
 - **nicht bereit** — die Einzelprüfungen daneben nennen die Ursache, meist ein nicht beschreibbares `/data`.
 
+Ist die Schnittstelle eingerichtet, folgt ihre eigene Zeile; die Werte hinter `netbrain` erklärt [Schnittstelle → Mit NETbrain koppeln](schnittstelle.html).
+
 ## Bevor Sie uns schreiben
 
 Schicken Sie bitte diese beiden Ausgaben mit; sie beantworten die meisten Rückfragen vorweg:

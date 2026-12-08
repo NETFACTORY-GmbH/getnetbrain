@@ -6,7 +6,7 @@ Die Wissenspflege hält das Firmenwissen verlässlich: Sie gibt Einreichungen fr
 
 Hier landen alle Einreichungen und Korrekturmeldungen. Je Beitrag sehen Sie den aufbereiteten Entwurf und daneben das **Ausgangsmaterial der Einreichung** zum Abgleich. Vor dem Veröffentlichen legen Sie fest:
 
-- **Titel** und **Zielordner** — neue Ordner werden angelegt,
+- **Titel** und **Zielordner** — neue Ordner werden angelegt; die Vorschlagsliste zeigt die Beschreibungen aus der [Ordnerstruktur](#ordnerstruktur), und ein Vorschlag des Einreichers ist vorbelegt,
 - **Tags**,
 - **Verantwortliche Person** und **Nächste fachliche Prüfung** (beides optional, aber empfohlen),
 - den **Inhalt**.
@@ -44,6 +44,26 @@ Auf jeder Wissensseite stehen neben dem Titel:
 - **Papierkorb** — **Wiederherstellen** legt eine Seite an ihren alten Platz zurück. **Endgültig löschen** entfernt sie unwiderruflich samt Vorversionen, Anhang und Quellkopie; zeigen noch Seiten auf sie, entfernen Sie diese Verweise dabei samt Text oder machen sie zu Text. **Papierkorb leeren** tut das für alle Einträge. Das Protokoll behält den Vorgang, Sicherungen enthalten die Seite bis zu ihrem Ablauf.
 
 Jede Änderung am Firmenwissen wird mit Person und Zeitpunkt protokolliert.
+
+## Ordnerstruktur
+
+Unter **Wissenspflege → Ordner** steht, welche Ordner es gibt und wofür jeder gedacht ist. Die Beschreibung hilft beim Veröffentlichen bei der Wahl des Zielordners; Programme an der [Schnittstelle](schnittstelle.html) lesen sie, um zu einem Beitrag den passenden Ordner vorzuschlagen.
+
+- **Beschreibung** je Ordner: ein Satz dazu, was hineingehört.
+- **Neuer Ordner**: Pfad und Beschreibung eintragen. Im Firmenwissen erscheint er mit der ersten Seite, die darin veröffentlicht wird.
+- **Entfernen** geht nur bei Ordnern ohne Seiten. Seiten verschiebt diese Liste nie.
+- **Als JSON austauschen**: Struktur oder ein Beispiel herunterladen, anpassen und wieder einlesen. Der Import ergänzt die Struktur oder ersetzt sie.
+
+```json
+{
+  "ordner": [
+    { "pfad": "Produkte", "beschreibung": "Was verkauft und eingeführt wird." },
+    { "pfad": "Produkte/Warenwirtschaft", "beschreibung": "Anleitungen und Lösungen zur Warenwirtschaft." }
+  ]
+}
+```
+
+Statt `pfad` geht auch die geschachtelte Form mit `name` und `unterordner`. Höchstens 300 Ordner, je Beschreibung 300 Zeichen.
 
 ## Kundenportal
 

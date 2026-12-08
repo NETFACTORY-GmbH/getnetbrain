@@ -6,7 +6,7 @@ Die Wissenspflege hält das Firmenwissen verlässlich: Sie gibt Einreichungen fr
 
 Hier landen alle Einreichungen und Korrekturmeldungen. Je Beitrag sehen Sie den aufbereiteten Entwurf und daneben das **Ausgangsmaterial der Einreichung** zum Abgleich. Vor dem Veröffentlichen legen Sie fest:
 
-- **Titel** und **Zielordner** — neue Ordner werden angelegt; die Vorschlagsliste zeigt die Beschreibungen aus der [Ordnerstruktur](#ordnerstruktur), und ein Vorschlag des Einreichers ist vorbelegt,
+- **Titel** und **Zielordner** — neue Ordner werden angelegt; die Vorschlagsliste zeigt die Beschreibungen aus der [Ordnerstruktur](#ordnerstruktur), und ein Vorschlag der KI oder des Einreichers ist vorbelegt,
 - **Tags**,
 - **Verantwortliche Person** und **Nächste fachliche Prüfung** (beides optional, aber empfohlen),
 - den **Inhalt**.
@@ -47,7 +47,7 @@ Jede Änderung am Firmenwissen wird mit Person und Zeitpunkt protokolliert.
 
 ## Ordnerstruktur
 
-Unter **Wissenspflege → Ordner** steht, welche Ordner es gibt und wofür jeder gedacht ist. Die Beschreibung hilft beim Veröffentlichen bei der Wahl des Zielordners; Programme an der [Schnittstelle](schnittstelle.html) lesen sie, um zu einem Beitrag den passenden Ordner vorzuschlagen.
+Unter **Administration → Ordner** legen Administratoren fest, welche Ordner es gibt und wofür jeder gedacht ist. Die Beschreibung hilft beim Veröffentlichen bei der Wahl des Zielordners; Programme an der [Schnittstelle](schnittstelle.html) lesen sie, um zu einem Beitrag den passenden Ordner vorzuschlagen. Ist eine Struktur gepflegt, wählt auch die KI-Aufbereitung beim Erfassen und im Sammelimport daraus einen Ordner; passt keiner, bleibt das Feld leer.
 
 - **Beschreibung** je Ordner: ein Satz dazu, was hineingehört.
 - **Neuer Ordner**: Pfad und Beschreibung eintragen. Im Firmenwissen erscheint er mit der ersten Seite, die darin veröffentlicht wird.

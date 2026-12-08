@@ -2,6 +2,44 @@
 
 Was sich mit jeder Version geändert hat. Steht unter **Status** ein Hinweis, lesen Sie ihn vor dem Update; wie das Update selbst abläuft, steht unter [Aktualisieren](aktualisieren.html).
 
+## NETbrain 0.7.2
+
+**Stand:** 8. Dezember 2026
+
+**Status:** Keine Eingriffe nötig. Die Ordnerstruktur pflegen jetzt Administratoren. Wer die Anmeldung über OAuth nutzen
+will, gibt am Reverse-Proxy alle Pfade der Schnittstelle an den Container.
+
+### Wissen erfassen
+
+- **Die KI schlägt den Zielordner vor.** Ist eine Ordnerstruktur gepflegt, wählt die Aufbereitung beim Erfassen und im
+  Sammelimport den passenden Ordner anhand der Beschreibungen. Die Vorschau nennt ihn, der Eingang zeigt ihn
+  vorbelegt; die Wissenspflege entscheidet weiterhin. Passt kein Ordner, bleibt das Feld leer.
+
+### Schnittstelle
+
+- **Anmeldung über OAuth.** Programme wie Claude verbinden sich ohne Zugriffstoken: MCP-Adresse eintragen, im Browser
+  bei NETbrain anmelden, mit dem Passwort zustimmen. Jede Person arbeitet mit dem eigenen Konto; die Verbindung steht
+  neben den Zugriffstoken und wird dort widerrufen. Einschalten unter **Administration → Schnittstelle → Anmeldung über
+  OAuth**; die Vorgabe ist aus. Der Reverse-Proxy muss dafür auch `/.well-known/…`, `/authorize`, `/token` und
+  `/register` an den Container geben.
+- **Schreibregeln lesen.** Das neue Werkzeug `schreibregeln_lesen` (REST: `GET /api/v1/regeln`) nennt Kategorien, Form
+  und Längengrenzen eines Beitrags. Ein angeschlossenes Programm schreibt damit gleich so, wie NETbrain es erwartet.
+- **Kategorie beim Einreichen.** Eine neue Seite kann mit `kategorie` eine Kategorie vorschlagen; der Typ folgt
+  daraus. Die Wissenspflege entscheidet weiterhin.
+- **Seiten mit Pflegebedarf finden.** Die Seitenliste filtert mit `pruefung` nach überfälliger Prüfung, wartender
+  Korrektur oder beidem.
+- **Hausregeln und offene Fragen, auf Wunsch.** Unter **Schnittstelle → Bereich → Außer Seiten** lassen sich die
+  Hausregeln der Aufbereitung (für Token mit Recht zum Einreichen) und die offenen Fragen aus dem Chat (für Konten
+  der Wissenspflege, Werkzeug `offene_fragen_auflisten`) freigeben. Beides ist ausgeschaltet, bis Sie es ankreuzen.
+- **Mehrere Beiträge aus einem Anlass.** Derselbe Beleg, etwa eine Ticketnummer, sperrt einen zweiten Beitrag nur
+  noch, wenn auch der Titel gleich ist. Textgleiche Beiträge werden weiterhin abgewiesen.
+
+### Für Administratoren
+
+- **Ordnerstruktur in der Verwaltung.** Die Seite „Ordner“ steht jetzt unter Administration und ist Administratoren
+  vorbehalten; bisher lag sie in der Wissenspflege. Struktur und Beschreibungen bleiben erhalten.
+- In der Ordnerwahl von Bereich und Zugriffstoken sind Unterordner wieder eingerückt.
+
 ## NETbrain 0.7.1
 
 **Stand:** 8. Dezember 2026

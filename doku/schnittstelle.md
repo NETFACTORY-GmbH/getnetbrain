@@ -1,0 +1,216 @@
+# Schnittstelle (API und MCP)
+
+Mit der Schnittstelle fragen Programme Ihr Firmenwissen ab: KI-Assistenten über das Model Context Protocol (MCP), eigene Anwendungen und Automationen über eine REST-API. Auf Wunsch reichen sie auch Beiträge ein; ins Firmenwissen kommt davon nur, was die Wissenspflege freigibt. Die Schnittstelle ist Teil Ihrer Lizenz, sofern diese den Baustein enthält; die Testlizenz enthält ihn.
+
+## So funktioniert es
+
+Die Schnittstelle ist ein **eigener, kleiner Container** vor NETbrain. Er speichert nichts: kein Wissen, keine Zugriffstoken, kein Volume. Jede Anfrage reicht er signiert an NETbrain weiter; dort wird das Token geprüft, gesucht und protokolliert.
+
+- **Lesen: nur der freigegebene Bereich des Firmenwissens.** Ein Administrator wählt die Ordner, die die Schnittstelle herausgibt; ohne Auswahl liefert sie keine Seite. Private Vaults sind nicht erreichbar. Vom Eingang sieht ein Programm nur den Stand der eigenen Einreichungen.
+- **Schreiben: nur als Einwurf in den Eingang.** Ein Programm veröffentlicht, ändert und löscht nichts. Was es einreicht, liegt wie der Beitrag eines Menschen im Eingang, der Wissensprüfung, und wartet dort auf die Freigabe durch die Kuratur (Wissenspflege).
+- **Zugriffstoken je Person.** Jedes Konto legt eigene Token an, mit Ablaufdatum und einzeln widerrufbar. Ein Token liest den freigegebenen Bereich oder nur einzelne Ordner daraus; einreichen darf es nur mit einem eigenen Recht.
+- **Standardmäßig aus.** Die Schnittstelle antwortet erst, wenn der Kopplungsschlüssel eingetragen, der Baustein lizenziert und der Schalter in der Verwaltung eingeschaltet ist. Beim Einschalten bestätigt ein Administrator die Hinweise zur Schnittstelle.
+
+> [!WICHTIG] Wohin das Wissen geht
+> Ein Programm, das ein Token benutzt, ist in der Regel ein Cloud-Dienst. Was es abruft, verlässt Ihren Server — unabhängig davon, was unter „Wissen und Cloud“ für den KI-Chat eingestellt ist. Seiteninhalte können ein angeschlossenes KI-Programm außerdem beeinflussen.
+
+## Einrichten
+
+Der Installer richtet die Schnittstelle neben NETbrain ein, im selben Compose-Projekt:
+
+```
+# neu installieren oder aktualisieren, samt Schnittstelle
+curl -fsSL https://getnetbrain.netfactory.de/install.sh | sudo bash -s -- --mcp
+
+# in einer bestehenden Installation nachrüsten
+sudo /opt/netbrain/install.sh mcp
+```
+
+Kennt Ihr `install.sh` den Befehl `mcp` noch nicht, aktualisieren Sie die Installation zuerst über den Installationslink.
+
+Der Installer legt `mcp-compose.yml` und den Kopplungsschlüssel in `mcp.env` an und startet den Container auf `127.0.0.1:8081`. Einen anderen Port wählen Sie beim ersten Lauf mit `NETBRAIN_MCP_PORT=8082`, eine andere Bindeadresse mit `NETBRAIN_MCP_BIND`; danach gilt die Zeile in `mcp-compose.yml`. Jeder weitere Lauf von `install.sh` und jedes Update aus dem Browser aktualisiert auch die Schnittstelle.
+
+## Mit NETbrain koppeln
+
+Am Ende nennt der Installer, was noch fehlt. Beim ersten Mal:
+
+1. In NETbrain **Administration → Schnittstelle** öffnen.
+2. Den angezeigten Kopplungsschlüssel unter **Schlüssel eintragen** einfügen.
+3. Unter **Bereich** die Ordner ankreuzen, die die Schnittstelle herausgeben darf, und **Bereich speichern**.
+4. **Schnittstelle einschalten** ankreuzen, die Hinweise lesen und bestätigen, **Speichern**.
+
+`sudo /opt/netbrain/install.sh status` zeigt danach für die Schnittstelle `"netbrain":"erreichbar"`. Die übrigen Werte: `abgelehnt` — der Schlüssel fehlt in NETbrain oder stimmt nicht überein; `abgeschaltet` — Schalter aus, Hinweise nicht bestätigt oder Baustein nicht lizenziert; `nicht-erreichbar` — NETbrain antwortet nicht; bei eingeschränkten Hostnamen (`NETBRAIN_ALLOWED_HOSTS`) steht das auch da, solange der Schlüssel in NETbrain fehlt.
+
+## Bereich
+
+Die Schnittstelle gibt nur Seiten aus den Ordnern heraus, die unter **Administration → Schnittstelle → Bereich** angekreuzt sind. Die Vorgabe ist leer: Eine frisch eingeschaltete Schnittstelle liefert nichts.
+
+- Ein Ordner schließt seine Unterordner ein. Seiten ohne Ordner haben einen eigenen Eintrag.
+- Der Bereich gilt für Suche, Seiten, Ordner- und Schlagwortlisten, für Verweise zwischen Seiten und für das Ziel einer Ergänzung oder Korrektur. Eine Seite außerhalb verhält sich wie eine, die es nicht gibt.
+- Eine Änderung wirkt sofort, auch für bestehende Token.
+- Geprüft wird in NETbrain, nicht im angeschlossenen Programm.
+
+Wählen Sie nur Ordner, deren Inhalt Ihr Haus verlassen darf. Personalunterlagen, Verträge und Zugangsdaten gehören nicht in den Bereich.
+
+## Hinweise beim Einschalten
+
+Beim Einschalten zeigt NETbrain Hinweise zu Bereich, Weitergabe an Dritte, Verantwortung, Protokoll und Haftung. Eingeschaltet wird nur mit dem Haken unter den Hinweisen. NETbrain hält fest, welches Konto wann welche Fassung bestätigt hat; der Eintrag steht im Änderungsprotokoll.
+
+- Nach dem Ausschalten ist die Bestätigung beim nächsten Einschalten erneut nötig.
+- Ändert ein Update die Hinweise, bleibt die Schnittstelle abgeschaltet, bis ein Administrator die neue Fassung bestätigt hat.
+
+## Zugriffstoken
+
+Sobald die Schnittstelle bereit ist, legt jedes Konto unter **Mein Konto → Zugriffstoken** eigene Token an: Name, Laufzeit (7, 30, 90 oder 365 Tage) und das Passwort zur Bestätigung. Das Token erscheint **einmal**; NETbrain speichert es nicht im Klartext.
+
+Jedes Token liest. Mit **Nur diese Ordner** beschränken Sie ein Token auf einzelne Ordner des Bereichs; ohne Auswahl gilt der ganze Bereich. Über den Bereich hinaus reicht kein Token. Das Recht zum Einreichen bekommt es nur, wenn beim Ausstellen **Darf Beiträge in den Eingang einreichen** angekreuzt ist; die Vorgabe ist aus. Nachträglich lassen sich Recht und Ordner nicht ändern – dafür stellen Sie ein neues Token aus. Die Spalten **Rechte** und **Ordner** zeigen, was ein Token darf.
+
+- Ein Wechsel des Passworts oder des zweiten Faktors entwertet alle Token des Kontos.
+- Sperren oder Löschen eines Kontos wirkt sofort auch auf seine Token.
+- Administratoren sehen unter **Administration → Schnittstelle** alle Token und können einzelne oder alle widerrufen.
+
+## Adressen und Anmeldung
+
+| Zweck | Adresse |
+|---|---|
+| MCP-Server | `https://<ihre-adresse>/mcp` |
+| REST-API | `https://<ihre-adresse>/api/v1/…` |
+| Beschreibung der REST-API (OpenAPI) | `https://<ihre-adresse>/api/v1/openapi.json` |
+| Zustand, ohne Anmeldung | `https://<ihre-adresse>/health` |
+
+Das Token steht im Kopf `Authorization: Bearer <token>` oder `X-API-Key: <token>`, nie in der Adresse. Ein Beispiel für Claude Code und eines für die REST-API:
+
+```
+claude mcp add --transport http netbrain https://<ihre-adresse>/mcp \
+  --header "Authorization: Bearer <token>"
+
+curl -sS -H "Authorization: Bearer <token>" -H "Content-Type: application/json" \
+  -d '{"frage":"Wie läuft die Urlaubsfreigabe?"}' https://<ihre-adresse>/api/v1/suche
+```
+
+Der MCP-Server bietet fünf Werkzeuge zum Lesen: suchen, Seite lesen, Seiten, Ordner und Schlagwörter auflisten. Die REST-API bietet dasselbe unter `suche`, `seiten`, `ordner`, `tags` und `ich`; `ich` nennt auch die Ordner, die für das Token gelten. Mit dem Recht zum Einreichen kommen zwei Werkzeuge und die Adresse `einreichungen` hinzu, siehe [Beiträge einreichen](#beitraege-einreichen). Je Konto gelten 120 Anfragen pro Minute.
+
+Angemeldet wird ausschließlich mit Zugriffstoken, nicht mit OAuth. Trägt ein Dienst ein Token für eine ganze Organisation ein, statt je Person, arbeiten dort alle Nutzer mit diesem einen Token.
+
+## Beiträge einreichen
+
+Ein Programm mit dem Recht zum Einreichen legt fertige Beiträge in den Eingang. NETbrain bereitet den Text nicht per KI auf; er bleibt, wie er eingereicht wurde. Im Firmenwissen steht er erst nach der Freigabe.
+
+| Art | Wann | Was die Wissenspflege sieht |
+|---|---|---|
+| `neu` | Es gibt noch keine passende Seite. | Einen Vorschlag für eine neue Seite. |
+| `ergaenzung` | Der Beitrag gehört an eine bestehende Seite; die Seite ist nicht falsch. | Eine **Ergänzung** zur Seite, zum Anhängen oder Einarbeiten. |
+| `korrektur` | Die bestehende Seite ist veraltet oder fehlerhaft. | Eine **Korrekturanfrage**; die Seite gilt bis zur Erledigung als gemeldet. |
+
+- **Erst suchen, dann einreichen.** Gibt es zu einer neuen Seite schon ähnliche, schreibt NETbrain nichts und nennt sie in der Antwort. Das Programm reicht dann zur passenden Seite ein oder wiederholt den Aufruf mit `trotzdemNeu`.
+- **Nichts doppelt.** Derselbe Beleg desselben Kontos und ein textgleicher Beitrag werden abgewiesen, solange der erste im Eingang wartet (409 `schon-eingereicht`).
+- **Herkunft am Beitrag.** In der Wissensprüfung stehen Kanal, Name des Tokens und der Beleg, etwa die Ticketnummer. Einreicher ist das Konto, dem das Token gehört; für die Freigabe gelten dieselben Regeln wie für dessen eigene Beiträge.
+- **Grenzen.** Je Konto 30 Einreichungen pro Stunde, je Beitrag 40 000 Zeichen.
+
+### Mit dem MCP-Server
+
+Hat das Token das Recht, listet der MCP-Server zwei weitere Werkzeuge:
+
+- `beitrag_einreichen` — reicht einen Beitrag ein. Pflicht ist `text`; dazu `titel` für eine neue Seite oder `seite` für eine bestehende, auf Wunsch `art`, `kurzfassung`, `tags`, `beleg` und `trotzdem_neu`.
+- `einreichungen_auflisten` — zeigt die eigenen Einreichungen mit Stand: wartet, veröffentlicht, übernommen oder abgelehnt, bei einer Ablehnung mit Grund.
+
+### Mit der REST-API
+
+`POST /api/v1/einreichungen` reicht ein, `GET /api/v1/einreichungen?limit=20` listet die eigenen Einreichungen.
+
+| Feld | Bedeutung |
+|---|---|
+| `text` | Pflicht. Der fertige Beitrag als Markdown. |
+| `titel` | Pflicht bei einer neuen Seite, höchstens 200 Zeichen. |
+| `seite` | Kennung der bestehenden Seite (`slug` aus Suche oder Seitenliste). |
+| `art` | `neu`, `ergaenzung` oder `korrektur`. Ohne Angabe gilt `neu`, mit `seite` gilt `ergaenzung`. |
+| `kurzfassung` | Optional, eine Zeile. |
+| `tags` | Optional, höchstens 12; nur bei einer neuen Seite. |
+| `beleg` | Optional, Verweis auf den Anlass, höchstens 100 Zeichen. |
+| `trotzdemNeu` | `true` reicht eine neue Seite ein, obwohl es ähnliche gibt. |
+
+```
+curl -sS -H "Authorization: Bearer <token>" -H "Content-Type: application/json" \
+  -d '{"seite":"drucker-einrichten","text":"## Treiber unter Windows 11\n\nDen Treiber vor dem Anschließen installieren.","beleg":"Ticket 4711"}' \
+  https://<ihre-adresse>/api/v1/einreichungen
+```
+
+Die Antwort nennt unter `ergebnis` entweder `eingereicht` samt `id` oder `aehnliche-seiten` samt der Liste `aehnlich`; im zweiten Fall wurde nichts geschrieben.
+
+### Beispiel: Support-Agent
+
+Ein KI-Assistent im Support liest das Firmenwissen und hält nach gelösten Tickets fest, was fehlt.
+
+1. Unter **Mein Konto → Zugriffstoken** ein Token „Support-Agent“ ausstellen und **Darf Beiträge in den Eingang einreichen** ankreuzen.
+2. Den MCP-Server im Assistenten eintragen, wie unter [Adressen und Anmeldung](#adressen-und-anmeldung).
+3. Dem Assistenten den Ablauf vorgeben, zum Beispiel:
+
+```
+Nach jedem gelösten Ticket: Suche mit wissen_suchen, ob es zum Thema eine Seite gibt.
+Passt eine Seite, reiche mit beitrag_einreichen und "seite" eine Ergänzung ein;
+ist die Seite falsch oder veraltet, mit art "korrektur". Gibt es keine, reiche mit
+"titel" eine neue Seite ein. Schreibe allgemeingültig, ohne Namen, Kontaktdaten und
+Kundendaten. Trage die Ticketnummer in "beleg" ein.
+```
+
+Die Wissenspflege sieht in der Wissensprüfung, dass der Beitrag von einem Programm kommt und zu welchem Ticket er gehört, und entscheidet wie bei jedem anderen Beitrag.
+
+> [!WICHTIG] Warum jede Einreichung eine Freigabe braucht
+> Texte aus Tickets stammen von Kunden und können Fehler oder eingeschleuste Anweisungen enthalten. Was im Firmenwissen steht, fließt in spätere Antworten ein – auch in die des Assistenten selbst. Deshalb schreibt kein Programm direkt ins Firmenwissen.
+
+## Sicherheit und Verantwortung
+
+Was NETbrain erzwingt:
+
+| Schutz | Wirkung |
+|---|---|
+| Eigener Container ohne Ablage | Der Container vor NETbrain hält weder Wissen noch Token; jede Anfrage geht signiert und gegen Wiederholung gesichert an NETbrain. |
+| Standardmäßig aus | Ohne Kopplungsschlüssel, Lizenz, Schalter und bestätigte Hinweise antwortet die Schnittstelle nicht. |
+| Bereich | Nur Seiten der gewählten Ordner, nie private Vaults, Konten, Einstellungen oder Dateianhänge. |
+| Persönliche Token | Gespeichert nur als Prüfwert, mit Ablaufdatum, einzeln widerrufbar; entwertet bei Passwort- oder Faktorwechsel und beim Sperren des Kontos. Das Konto muss fertig eingerichtet sein, samt zweitem Faktor, wo er Pflicht ist. |
+| Kein direktes Schreiben | Beiträge landen im Eingang und brauchen die Freigabe der Wissenspflege. |
+| Grenzen | 120 Anfragen je Konto und Minute, 30 Einreichungen je Stunde. |
+| Protokoll | Jeder Abruf mit Konto, Token und Seiten; siehe [Was protokolliert wird](#was-protokolliert-wird). |
+
+Was NETbrain nicht kann:
+
+- **Erkennen, wohin ein Programm die Inhalte weitergibt.** Was abgerufen ist, liegt beim angeschlossenen Programm und dessen Anbieter.
+- **Den Inhalt Ihrer Ordner bewerten.** Ob ein Ordner personenbezogene oder vertrauliche Angaben enthält, prüft NETbrain nicht.
+- **Ausschließen, dass Seiteninhalte ein KI-Programm beeinflussen** oder dass dessen Antworten falsch oder veraltet sind.
+
+Was bei Ihnen liegt:
+
+| Aufgabe | Empfehlung |
+|---|---|
+| Anbieter auswählen | Nur Programme anschließen, mit deren Anbieter ein Vertrag samt Vereinbarung zur Auftragsverarbeitung besteht. |
+| Bereich festlegen | So klein wie möglich; vor jeder Erweiterung den Ordner durchsehen. |
+| Erreichbarkeit absichern | TLS am Reverse-Proxy; den Zugang per Firewall oder VPN auf die Adressen beschränken, die ihn brauchen. |
+| Token führen | Je Programm ein eigenes Token, kurze Laufzeit, nur die nötigen Ordner; nicht mehr benötigte Token widerrufen. |
+| Protokoll prüfen | Zugriffsprotokoll und Tokenliste regelmäßig durchsehen. |
+| Beschäftigte unterweisen | Wer Token ausstellen darf, entscheidet über die Weitergabe von Firmenwissen an ein Programm. |
+
+Gewährleistung und Haftung richten sich nach der Vereinbarung, unter der Sie NETbrain nutzen.
+
+## Reverse-Proxy
+
+Der Container spricht HTTP und ist nur auf dem Server selbst erreichbar. Für Programme von außen stellen Sie Ihren Reverse-Proxy mit TLS und eigenem Hostnamen davor, etwa `api.ihre-firma.de` → `127.0.0.1:8081`, und tragen die öffentliche Adresse unter **Administration → Schnittstelle** ein. NETbrain zeigt sie dann in der Anleitung neben den Zugriffstoken.
+
+- **Ohne TLS nicht veröffentlichen.** Die Token stehen in jedem Aufruf.
+- **Fehlerantworten unverändert durchreichen.** Status und Körper von 400, 401, 403 und 404 – beim Einreichen auch 409 – dürfen nicht durch eigene Fehlerseiten des Proxys ersetzt werden; die Programme werten sie aus.
+- Den Kopf `Authorization` unverändert weitergeben.
+
+Ruft ein Programm die Schnittstelle **aus dem Browser** auf, lehnt sie die Anfrage ab, solange dessen Herkunft nicht erlaubt ist. Erlaubte Herkünfte stehen als Kommaliste in `mcp.env`, zum Beispiel `MCP_ORIGINS=https://app.ihre-firma.de`; danach `sudo /opt/netbrain/install.sh mcp`. Programme ohne Browser brauchen die Zeile nicht.
+
+## Schlüssel wechseln
+
+Unter **Administration → Schnittstelle → Schlüssel erzeugen** entsteht ein neuer Kopplungsschlüssel; er erscheint einmal. Tragen Sie ihn in `mcp.env` als `MCP_KEY=…` ein und starten Sie die Schnittstelle mit `sudo /opt/netbrain/install.sh mcp` neu. Bis dahin lehnt NETbrain jeden Aufruf ab. Auf Wunsch widerruft NETbrain dabei alle Zugriffstoken.
+
+## Was protokolliert wird
+
+- **Jeder Abruf und jede Einreichung** steht im Zugriffsprotokoll unter **Administration → Schnittstelle**: Zeit, Konto, Token, Aktion und die betroffenen Seiten. Der Text einer Suchanfrage und der eines eingereichten Beitrags werden dort nicht gespeichert.
+- **Je Token** zählt NETbrain Anfragen und verschiedene Seiten pro Tag. Ruft ein Token an einem Tag 200 verschiedene Seiten ab, steht das im Verlauf unter **Administration → Konten**.
+- Anlegen und Widerrufen von Token stehen ebenfalls im Verlauf. Schalter samt Bestätigung der Hinweise, Änderungen am Bereich und Schlüsselwechsel stehen im Änderungsprotokoll der Wissenspflege.
+- Der Container selbst schreibt je Anfrage eine Zeile ohne Token, Frage oder Inhalt. Ansehen im Installationsverzeichnis: `sudo docker compose -f netbrain-compose.yml -f mcp-compose.yml logs mcp`.
+
+> [!HINWEIS] Nach einer Wiederherstellung
+> Zugriffstoken, Kopplungsschlüssel, Bereich und Schalter sind nicht Teil der Sicherung. Nach dem Zurückspielen tragen Sie den Schlüssel neu ein, wählen den Bereich, schalten die Schnittstelle mit Bestätigung der Hinweise ein, und die Konten legen neue Token an.

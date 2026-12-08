@@ -21,8 +21,10 @@
 #
 # Selten gebraucht: erstes Argument setzt die Version, `--verzeichnis PFAD`
 # (Vorgabe /opt/netbrain), `--image REF`, `--ja` für keine Rückfragen,
-# `--portal` richtet das Kundenportal mit ein:
+# `--portal` richtet das Kundenportal mit ein, `--mcp` die Schnittstelle
+# (API und MCP); beide lassen sich verbinden:
 #   curl -fsSL https://getnetbrain.netfactory.de/install.sh | sudo bash -s -- --portal
+#   curl -fsSL https://getnetbrain.netfactory.de/install.sh | sudo bash -s -- --mcp
 #
 # Danach führt `install.sh` im Zielverzeichnis (status, token, logs, update).
 set -euo pipefail
@@ -36,6 +38,7 @@ IMAGE=""
 VERZEICHNIS="/opt/netbrain"
 NACHFRAGEN=1
 PORTAL=0
+MCP=0
 
 rot()   { printf '\033[31m%s\033[0m\n' "$*" >&2; }
 gelb()  { printf '\033[33m%s\033[0m\n' "$*" >&2; }
@@ -53,7 +56,8 @@ while [[ $# -gt 0 ]]; do
     --image)       IMAGE="${2:-}"; shift 2 ;;
     --ja)          NACHFRAGEN=0; shift ;;
     --portal)      PORTAL=1; shift ;;
-    --*) abbruch "Unbekannte Option »$1«. Bekannt: --verzeichnis, --image, --ja, --portal" ;;
+    --mcp)         MCP=1; shift ;;
+    --*) abbruch "Unbekannte Option »$1«. Bekannt: --verzeichnis, --image, --ja, --portal, --mcp" ;;
     *)   VERSION="$1"; shift ;;
   esac
 done
@@ -130,11 +134,15 @@ chmod +x "$VERZEICHNIS"/*.sh
 # Installieren. Ab hier führt install.sh und bezieht dasselbe Image.
 # ---------------------------------------------------------------------------
 cd "$VERZEICHNIS"
-if (( PORTAL )); then
-  NETBRAIN_IMAGE="$IMAGE" NETBRAIN_IMAGE_BEZOGEN=1 bash ./install.sh --portal installieren
-else
-  NETBRAIN_IMAGE="$IMAGE" NETBRAIN_IMAGE_BEZOGEN=1 bash ./install.sh installieren
+optionen=()
+if (( PORTAL )); then optionen+=(--portal); fi
+if (( MCP )); then
+  # Der Installer aus dem bezogenen Image muss die Option kennen.
+  grep -q -- '--mcp)' install.sh \
+    || abbruch "Diese Version kennt die Schnittstelle (--mcp) noch nicht. Eine neuere Version wählen oder --mcp weglassen."
+  optionen+=(--mcp)
 fi
+NETBRAIN_IMAGE="$IMAGE" NETBRAIN_IMAGE_BEZOGEN=1 bash ./install.sh ${optionen[@]+"${optionen[@]}"} installieren
 
 if bash ./install.sh einrichtung-offen; then
   cat <<ENDE

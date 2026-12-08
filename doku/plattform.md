@@ -92,6 +92,23 @@ Die Plattform erzeugt `PORTAL_SYNC_KEY` (`openssl rand -base64 32`), legt ihn im
 
 NETbrain muss das Portal erreichen können, umgekehrt nicht. Das Portal verbindet sich nie mit NETbrain und braucht keinen Zugang dorthin.
 
+## Schnittstelle (API und MCP)
+
+Optional, nur für Kunden, deren Lizenz die Schnittstelle enthält.
+
+| | |
+|---|---|
+| Image | `ghcr.io/netfactory-gmbh/netbrain-mcp:<version>` (öffentlich), dieselbe Version wie NETbrain |
+| Port | HTTP auf **8080**, eigener Hostname, TLS am Ingress |
+| Prüfpfad | `/health` |
+| Benutzer | unprivilegiert, kein Volume; das Dateisystem darf schreibgeschützt sein |
+| Repliken | **1** |
+| Variablen | `MCP_KEY` — Kopplungsschlüssel, mindestens 32 Zeichen · `MCP_NETBRAIN_URL` — interne Adresse von NETbrain, etwa `http://netbrain:4321` |
+
+Die Plattform erzeugt `MCP_KEY` (`openssl rand -hex 32`), legt ihn im Geheimnisspeicher ab und zeigt ihn **zusammen mit der Adresse der Schnittstelle auf der Kachel**. Der Kunde trägt beides in NETbrain unter **Administration → Schnittstelle** ein und schaltet sie dort ein.
+
+Die Schnittstelle muss NETbrain erreichen können, umgekehrt nicht. Sie hält kein Wissen; jede Anfrage reicht sie signiert an NETbrain weiter. Fehlerantworten (400, 401, 403, 404) muss der Ingress unverändert durchreichen. Einzelheiten: [Schnittstelle](schnittstelle.html).
+
 ## Zwei-Faktor-Anmeldung
 
 Pflicht für jedes Konto. Sperrt sich der letzte Administrator aus:

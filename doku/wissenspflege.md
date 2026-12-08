@@ -25,6 +25,8 @@ Findet NETbrain ähnliche Seiten, bietet es drei Wege an:
 
 Meldet jemand eine Seite als veraltet oder fehlerhaft, erscheint die Meldung als **Korrekturanfrage**: **Korrektur einarbeiten** öffnet die Seite zum Bearbeiten, **Meldung schließen** erledigt sie ohne Änderung.
 
+Eine **Ergänzung** kommt von einem Programm über die [Schnittstelle](schnittstelle.html), etwa von einem Support-Agenten: zusätzlicher Inhalt zu einer bestehenden Seite, die deshalb nicht als fehlerhaft gilt. Herkunft und Beleg (zum Beispiel die Ticketnummer) stehen am Beitrag. Sie arbeiten die Ergänzung ein, hängen sie an oder lehnen sie mit Begründung ab.
+
 ## Seiten bearbeiten
 
 Auf jeder Wissensseite stehen neben dem Titel:

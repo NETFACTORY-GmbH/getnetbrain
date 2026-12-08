@@ -2,6 +2,56 @@
 
 Was sich mit jeder Version geändert hat. Steht unter **Status** ein Hinweis, lesen Sie ihn vor dem Update; wie das Update selbst abläuft, steht unter [Aktualisieren](aktualisieren.html).
 
+## NETbrain 0.7.0
+
+**Stand:** 8. Dezember 2026
+
+**Status:** Keine Eingriffe nötig. Die Schnittstelle ist ein optionaler Baustein und bleibt aus, bis sie eingerichtet wird.
+
+### Schnittstelle (neu, optional)
+
+- **REST-API und MCP-Server.** Eigene Programme und KI-Agenten können das Firmenwissen durchsuchen, Seiten lesen und
+  Beiträge einreichen. Die Schnittstelle läuft als eigener Container neben NETbrain und hält selbst kein Wissen.
+  Einrichten mit `install.sh mcp`; die Dokumentation steht unter „Schnittstelle“.
+- **Zugriffstoken je Konto.** Unter „Mein Konto → Zugriffstoken“ stellt jede Person eigene Token aus, mit Laufzeit und wahlweise dem Recht
+  „einreichen“. Ein Token sieht nie mehr als das Konto und verfällt bei Passwortwechsel, neuem zweiten Faktor und
+  Sperre.
+- **Bereich.** Die Verwaltung legt fest, welche Ordner die Schnittstelle herausgibt. Die Vorgabe ist leer: Ohne
+  gewählten Ordner liefert sie keine Seite. Ein Token lässt sich zusätzlich auf einzelne Ordner beschränken.
+- **Einreichen statt veröffentlichen.** Was über die Schnittstelle geschrieben wird, landet im Eingang und wird von der
+  Wissenspflege freigegeben: als neue Seite, Ergänzung oder Korrektur einer bestehenden Seite.
+- **Hinweise beim Einschalten.** Einschalten verlangt die Bestätigung von sechs Hinweisen zur Verantwortung des
+  Betreibers. Ändern sich die Hinweise mit einem Update, bleibt die Schnittstelle aus, bis sie erneut bestätigt sind.
+
+### Chat
+
+- **Schreiben während der Antwort.** Das Eingabefeld bleibt frei, solange die KI antwortet. Eine abgeschickte
+  Nachricht wartet über dem Feld und geht nach der Antwort von selbst hinaus. „Jetzt senden“ stoppt die laufende
+  Antwort und schickt sie sofort; das Kreuz holt sie zurück ins Feld.
+
+### Wissen erfassen
+
+- **PowerPoint.** Erfassung und Sammelimport lesen `.pptx`-Dateien: Text je Folie samt Tabellen und Notizen. Bilder,
+  Diagramme und SmartArt werden gezählt und im Hinweis genannt, nicht übernommen.
+- **Keine doppelten Dateien im Sammelimport.** Eine Datei wird abgewiesen, wenn sie schon wartet, im Eingang liegt
+  oder als Anhang an einer Seite hängt.
+- **Bessere Verweise.** Die Aufbereitung kennt jetzt die Seitentitel, die zum Text passen, statt der zuletzt
+  geänderten. Vorgeschlagene Verweise treffen dadurch häufiger die richtige Seite.
+
+### Wissenspflege
+
+- Beiträge im Eingang zeigen ihre Herkunft (Schnittstelle, Tokenname) und einen Beleg, etwa eine Ticketnummer.
+- Eine Ergänzung setzt die betroffene Seite nicht auf „gemeldet“; das tut nur eine Korrektur.
+
+### Für Administratoren
+
+- Neu: **Verwaltung → Schnittstelle** mit Schalter, Bereich, Kopplung und Protokoll. Jeder Abruf wird mit Konto, Token
+  und Seite protokolliert, nie mit dem Fragetext.
+- Die Schnittstelle hat eine eigene Mindestähnlichkeit für die Bedeutungssuche (KI → „Mindestähnlichkeit der
+  Schnittstelle“); leer gilt der Wert des Chats.
+- Die Passwortabfrage am zweiten Faktor ist gedrosselt.
+- Lizenz: Mit einer Volllizenz braucht die Schnittstelle den Baustein `mcp`; in der Testphase ist sie frei.
+
 ## NETbrain 0.6.5
 
 **Stand:** 27. November 2026

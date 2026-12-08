@@ -2,7 +2,7 @@
 
 > NETbrain ist eine Wissensplattform für Unternehmen von der NETFACTORY GmbH Internet Service (Fürstenau). Teams erfassen Firmenwissen, Kuratoren prüfen und geben es frei, alle finden es wieder – per Stichwortsuche ohne KI oder im KI-Chat. NETbrain läuft als Container auf dem Server des Kunden; der KI-Anbieter ist frei wählbar (eigenes Modell oder Cloud).
 
-Aktueller Stand: Version 0.6.5, Alpha in der Pilotphase. Sprache von Produkt und Dokumentation: Deutsch.
+Aktueller Stand: Version 0.7.0, Alpha in der Pilotphase. Sprache von Produkt und Dokumentation: Deutsch.
 
 ## Kurzfakten
 
@@ -41,6 +41,7 @@ Aktueller Stand: Version 0.6.5, Alpha in der Pilotphase. Sprache von Produkt und
 - [Benutzer und Rollen](https://getnetbrain.netfactory.de/doku/benutzer.md): Konten anlegen, freigeben und sperren, Rollen vergeben und Zwei-Faktor-Anmeldungen zurücksetzen.
 - [KI-Zugänge und Freigaben](https://getnetbrain.netfactory.de/doku/ki-zugaenge.md): KI-Anbieter einrichten, Modelle je Rolle freigeben und festlegen, was an Cloud-Anbieter gehen darf.
 - [Kundenportal](https://getnetbrain.netfactory.de/doku/kundenportal.md): Ausgewählte Wissensseiten öffentlich bereitstellen — mit eigenem Portal-Container, ohne Anmeldung, mit Suche.
+- [Schnittstelle (API und MCP)](https://getnetbrain.netfactory.de/doku/schnittstelle.md): Das Firmenwissen für eigene Programme und KI-Assistenten bereitstellen — über eine REST-API und einen MCP-Server, lesend und auf Wunsch mit Beiträgen in den Eingang, mit persönlichen Zugriffstoken.
 - [Lizenz](https://getnetbrain.netfactory.de/doku/lizenz.md): Testphase, Testlizenz, Aktivierung und Verlängerung der NETbrain-Lizenz.
 
 ## Dokumentation: Betrieb

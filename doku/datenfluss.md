@@ -34,6 +34,10 @@ Welcher Anbieter das ist, bestimmen Sie. Bei einem Modell in Ihrem eigenen Netz 
 
 Nur wenn Sie es einrichten: die freigegebenen Seiten als fertiges HTML samt ihren Abbildungen, an den Portal-Container unter der von Ihnen eingetragenen Adresse.
 
+## Über die Schnittstelle
+
+Nur wenn Sie sie einschalten: Programme, die ein Zugriffstoken tragen, rufen Seiten des Firmenwissens über die REST-API oder den MCP-Server ab. NETbrain sendet dabei nichts von sich aus; was ein Programm abruft, liegt danach bei dessen Betreiber. Jeder Abruf steht im Zugriffsprotokoll. Einzelheiten: [Schnittstelle](schnittstelle.html).
+
 ## Sonst nichts
 
 Keine Nutzungsstatistik, kein Tracking, keine automatische Fehlerübermittlung. Sicherungen bleiben auf Ihrem Server, verschlüsselt mit Ihrer Passphrase. Der Chatverlauf liegt Ende-zu-Ende-verschlüsselt auf dem Server; der Schlüssel entsteht im Browser aus dem Passwort des Nutzers.

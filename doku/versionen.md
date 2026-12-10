@@ -2,6 +2,32 @@
 
 Was sich mit jeder Version geändert hat. Steht unter **Status** ein Hinweis, lesen Sie ihn vor dem Update; wie das Update selbst abläuft, steht unter [Aktualisieren](aktualisieren.html).
 
+## NETbrain 0.7.3
+
+**Stand:** 10. Dezember 2026
+
+**Status:** Keine Eingriffe nötig.
+
+### Wissen pflegen
+
+- **Originaldokument nachträglich anhängen.** Beim Bearbeiten einer Seite lässt sich ein PDF, Bild oder eine Textdatei
+  (bis 10 MB) anhängen oder das vorhandene Dokument ersetzen. Gilt für Änderungen im Bestand die Freigabe durch eine
+  zweite Person, reist die Datei im Vorschlag mit und lässt sich dort vor der Freigabe ansehen.
+- **Prüfung jetzt fällig.** Der neue Knopf auf jeder Seite merkt sie mit einem kurzen Hinweis zur fachlichen Prüfung
+  vor. Die Seite steht sofort unter „Qualität“; der Hinweis erscheint auf der Seite und an Chat-Antworten, die sie
+  als Quelle nennen.
+- **„Als geprüft markieren“ erledigt den Termin.** Ein erreichter oder überschrittener Prüftermin wird dabei entfernt;
+  bisher blieb die Seite überfällig, bis jemand den Termin von Hand änderte. Ein künftiger Termin bleibt stehen.
+
+### Oberfläche
+
+- **Aufgeräumte Seitenleiste.** Die Hauptwege stehen als Zeilen, seltene Wege (Landkarte, Alle Seiten, Nachweise,
+  Qualität, Ähnliche, Papierkorb) als kleine Knöpfe darunter. Der Seitenbaum beginnt deutlich weiter oben.
+- **Wissensprüfung ohne Querscrollen.** Tags stehen unter dem Titel, Herkunft und Beleg beim Einreicher, das Datum
+  unter der Frist. Auf dem Handy steht jeder Beitrag als Karte.
+- Eingabefelder haben überall Innenabstand und einheitliche Höhe, auch auf „Ordner“ und „KI“.
+- Die Kopfzeile überdeckt bei schmalen Fenstern (unter etwa 1180 px) den KI-Chat nicht mehr.
+
 ## NETbrain 0.7.2
 
 **Stand:** 8. Dezember 2026

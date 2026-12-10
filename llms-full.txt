@@ -2,7 +2,7 @@
 
 > NETbrain ist eine Wissensplattform für Unternehmen von der NETFACTORY GmbH Internet Service (Fürstenau). Teams erfassen Firmenwissen, Kuratoren prüfen und geben es frei, alle finden es wieder – per Stichwortsuche ohne KI oder im KI-Chat. NETbrain läuft als Container auf dem Server des Kunden; der KI-Anbieter ist frei wählbar (eigenes Modell oder Cloud).
 
-Aktueller Stand: Version 0.7.2, Alpha in der Pilotphase. Sprache von Produkt und Dokumentation: Deutsch.
+Aktueller Stand: Version 0.7.3, Alpha in der Pilotphase. Sprache von Produkt und Dokumentation: Deutsch.
 
 ## Kurzfakten
 
@@ -27,7 +27,7 @@ Aktueller Stand: Version 0.7.2, Alpha in der Pilotphase. Sprache von Produkt und
 
 # NETbrain-Dokumentation
 
-Hier finden Sie alles, um NETbrain zu installieren, einzurichten, im Team zu nutzen und dauerhaft zu betreiben. Die Dokumentation beschreibt NETbrain 0.7.2.
+Hier finden Sie alles, um NETbrain zu installieren, einzurichten, im Team zu nutzen und dauerhaft zu betreiben. Die Dokumentation beschreibt NETbrain 0.7.3.
 
 <div class="karten">
 <a class="karte" href="installation.html"><b>In 45 Minuten startklar</b><span>Ein Befehl auf dem Server, danach führt ein Assistent im Browser durch die Einrichtung.</span></a>
@@ -137,7 +137,7 @@ Am Ende stehen das **Einrichtungs-Token** und die Adresse, unter der es weiterge
 Die Version steckt im Link:
 
 ```
-curl -fsSL https://getnetbrain.netfactory.de/install.sh@0.7.2 | sudo bash
+curl -fsSL https://getnetbrain.netfactory.de/install.sh@0.7.3 | sudo bash
 ```
 
 ### Proxy auf einem anderen Rechner
@@ -441,9 +441,10 @@ Eine **Ergänzung** kommt von einem Programm über die [Schnittstelle](schnittst
 
 Auf jeder Wissensseite stehen neben dem Titel:
 
-- **Bearbeiten** — Titel, Ordner, Kurzfassung, Tags, Verantwortliche, Prüftermin und Inhalt; Bilder lassen sich einsetzen. Querverweise schreiben Sie als `[[Seitentitel]]`. Offene Korrekturmeldungen können Sie beim Speichern als erledigt abhaken.
+- **Bearbeiten** — Titel, Ordner, Kurzfassung, Tags, Verantwortliche, Prüftermin und Inhalt; Bilder lassen sich einsetzen. Ein **Originaldokument** (PDF, Bild oder Textdatei bis 10 MB) hängen Sie hier nachträglich an oder ersetzen es. Querverweise schreiben Sie als `[[Seitentitel]]`. Offene Korrekturmeldungen können Sie beim Speichern als erledigt abhaken.
 - **Verlauf** — frühere Stände im Vorher-Nachher-Vergleich, mit **Auf diesen Stand zurücksetzen**. NETbrain hebt in der Vorgabe 20 Stände je Seite auf.
 - **Als geprüft markieren** — bestätigt die Seite fachlich und setzt „Geprüft“ auf heute, ohne den Inhalt zu ändern.
+- **Prüfung jetzt fällig** — merkt die Seite mit einem kurzen Hinweis zur Prüfung vor. Sie steht sofort unter **Qualität**, der Hinweis erscheint auf der Seite und an Chat-Antworten, die sie als Quelle nennen. **Als geprüft markieren** oder ein neuer Prüftermin erledigt ihn.
 - **Verschieben** — in einen anderen Ordner; Verweise anderer Seiten werden nachgezogen.
 - **Löschen** — in den Papierkorb oder sofort **endgültig**. Verweise anderer Seiten lösen Sie dabei zu Text auf, entfernen sie samt Text, lassen sie stehen oder biegen sie auf eine andere Seite um.
 
@@ -1293,7 +1294,7 @@ Der Installer erkennt die vorhandene Installation, lässt die Daten stehen und w
 Eine bestimmte Version installieren Sie mit dem versionierten Link:
 
 ```
-curl -fsSL https://getnetbrain.netfactory.de/install.sh@0.7.2 | sudo bash
+curl -fsSL https://getnetbrain.netfactory.de/install.sh@0.7.3 | sudo bash
 ```
 
 ## Zurück auf die Vorversion
@@ -1629,6 +1630,32 @@ Die letzten Zeilen des Protokolls genügen, `Strg` + `C` beendet die Ausgabe. Un
 # Versionshinweise
 
 Was sich mit jeder Version geändert hat. Steht unter **Status** ein Hinweis, lesen Sie ihn vor dem Update; wie das Update selbst abläuft, steht unter [Aktualisieren](aktualisieren.html).
+
+## NETbrain 0.7.3
+
+**Stand:** 10. Dezember 2026
+
+**Status:** Keine Eingriffe nötig.
+
+### Wissen pflegen
+
+- **Originaldokument nachträglich anhängen.** Beim Bearbeiten einer Seite lässt sich ein PDF, Bild oder eine Textdatei
+  (bis 10 MB) anhängen oder das vorhandene Dokument ersetzen. Gilt für Änderungen im Bestand die Freigabe durch eine
+  zweite Person, reist die Datei im Vorschlag mit und lässt sich dort vor der Freigabe ansehen.
+- **Prüfung jetzt fällig.** Der neue Knopf auf jeder Seite merkt sie mit einem kurzen Hinweis zur fachlichen Prüfung
+  vor. Die Seite steht sofort unter „Qualität“; der Hinweis erscheint auf der Seite und an Chat-Antworten, die sie
+  als Quelle nennen.
+- **„Als geprüft markieren“ erledigt den Termin.** Ein erreichter oder überschrittener Prüftermin wird dabei entfernt;
+  bisher blieb die Seite überfällig, bis jemand den Termin von Hand änderte. Ein künftiger Termin bleibt stehen.
+
+### Oberfläche
+
+- **Aufgeräumte Seitenleiste.** Die Hauptwege stehen als Zeilen, seltene Wege (Landkarte, Alle Seiten, Nachweise,
+  Qualität, Ähnliche, Papierkorb) als kleine Knöpfe darunter. Der Seitenbaum beginnt deutlich weiter oben.
+- **Wissensprüfung ohne Querscrollen.** Tags stehen unter dem Titel, Herkunft und Beleg beim Einreicher, das Datum
+  unter der Frist. Auf dem Handy steht jeder Beitrag als Karte.
+- Eingabefelder haben überall Innenabstand und einheitliche Höhe, auch auf „Ordner“ und „KI“.
+- Die Kopfzeile überdeckt bei schmalen Fenstern (unter etwa 1180 px) den KI-Chat nicht mehr.
 
 ## NETbrain 0.7.2
 

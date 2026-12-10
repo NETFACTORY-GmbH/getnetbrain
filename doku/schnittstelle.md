@@ -135,7 +135,7 @@ Wer in NETbrain schon angemeldet ist, bestätigt nur mit dem Passwort. Auf der Z
 ### Verbindungen
 
 - Eine Verbindung steht wie ein Token unter **Mein Konto → Zugriffstoken** und unter **Administration → Schnittstelle**, als „Verbindung über OAuth“, und wird dort widerrufen.
-- Sie liest den ganzen Bereich; eine Beschränkung auf einzelne Ordner gibt es nur bei Zugriffstoken.
+- Beim Zustimmen lässt sie sich unter **Auf einzelne Ordner beschränken** auf Ordner des Bereichs begrenzen; ohne Auswahl liest sie den ganzen Bereich. Die Auswahl steht bei der Verbindung und gilt, bis sie widerrufen wird.
 - Sie endet 30 Tage nach der letzten Nutzung. Das Programm erneuert seinen Zugang selbst, stündlich.
 - Je Konto bestehen höchstens 10 Verbindungen; eine weitere ersetzt die am längsten ungenutzte.
 - Passwort- oder Faktorwechsel und Sperren des Kontos wirken wie bei Token.
@@ -154,6 +154,7 @@ Ein Programm mit dem Recht zum Einreichen legt fertige Beiträge in den Eingang.
 | `neu` | Es gibt noch keine passende Seite. | Einen Vorschlag für eine neue Seite. |
 | `ergaenzung` | Der Beitrag gehört an eine bestehende Seite; die Seite ist nicht falsch. | Eine **Ergänzung** zur Seite, zum Anhängen oder Einarbeiten. |
 | `korrektur` | Die bestehende Seite ist veraltet oder fehlerhaft. | Eine **Korrekturanfrage**; die Seite gilt bis zur Erledigung als gemeldet. |
+| `ueberarbeitung` | Die Seite soll als Ganzes neu gefasst werden; `text` ist ihr vollständiger neuer Text. | Eine **Änderung** im Vorher-Nachher-Vergleich. Freigeben ersetzt den Text; wurde die Seite inzwischen geändert, lässt sich der Vorschlag nur noch ablehnen. |
 
 - **Erst suchen, dann einreichen.** Gibt es zu einer neuen Seite schon ähnliche, schreibt NETbrain nichts und nennt sie in der Antwort. Das Programm reicht dann zur passenden Seite ein oder wiederholt den Aufruf mit `trotzdemNeu`.
 - **Nichts doppelt.** Derselbe Beleg mit demselben Titel vom selben Konto und ein textgleicher Beitrag werden abgewiesen, solange der erste im Eingang wartet (409 `schon-eingereicht`). Aus einem Anlass können mehrere Beiträge mit verschiedenen Titeln entstehen.
@@ -179,12 +180,13 @@ Hat das Token das Recht, listet der MCP-Server zwei weitere Werkzeuge:
 | `text` | Pflicht. Der fertige Beitrag als Markdown. |
 | `titel` | Pflicht bei einer neuen Seite, höchstens 200 Zeichen. |
 | `seite` | Kennung der bestehenden Seite (`slug` aus Suche oder Seitenliste). |
-| `art` | `neu`, `ergaenzung` oder `korrektur`. Ohne Angabe gilt `neu`, mit `seite` gilt `ergaenzung`. |
+| `art` | `neu`, `ergaenzung`, `korrektur` oder `ueberarbeitung`. Ohne Angabe gilt `neu`, mit `seite` gilt `ergaenzung`. |
 | `kurzfassung` | Optional, eine Zeile. |
 | `tags` | Optional, höchstens 12; nur bei einer neuen Seite. |
 | `beleg` | Optional, Verweis auf den Anlass, höchstens 100 Zeichen. |
 | `ordner` | Optional, nur bei einer neuen Seite: vorgeschlagener Ordner, ein `pfad` aus `GET /api/v1/ordner`. |
 | `kategorie` | Optional, nur bei einer neuen Seite: eine `kategorie` aus `GET /api/v1/regeln`. |
+| `bilder` | Optional, höchstens 4 Bilder (PNG, JPEG, WebP, je höchstens 1 MB) als Base64-Text. Im Text steht jedes an seiner Stelle als `![Beschreibung](bild:1)`, `![Beschreibung](bild:2)` … in der Reihenfolge der Liste. Nicht bei `korrektur`. Der Körper darf dann bis 6 MiB groß sein. |
 | `trotzdemNeu` | `true` reicht eine neue Seite ein, obwohl es ähnliche gibt. |
 
 ```
@@ -255,6 +257,7 @@ Gewährleistung und Haftung richten sich nach der Vereinbarung, unter der Sie NE
 Der Container spricht HTTP und ist nur auf dem Server selbst erreichbar. Für Programme von außen stellen Sie Ihren Reverse-Proxy mit TLS und eigenem Hostnamen davor, etwa `api.ihre-firma.de` → `127.0.0.1:8081`, und tragen die öffentliche Adresse unter **Administration → Schnittstelle** ein. NETbrain zeigt sie dann in der Anleitung neben den Zugriffstoken.
 
 - **Ohne TLS nicht veröffentlichen.** Die Token stehen in jedem Aufruf.
+- **Körper bis 6 MiB zulassen**, wenn Beiträge mit Bildern eingereicht werden (`POST /api/v1/einreichungen` und `/mcp`). Manche Proxys begrenzen ohne eigene Einstellung auf 1 MiB.
 - **Fehlerantworten unverändert durchreichen.** Status und Körper von 400, 401, 403 und 404 – beim Einreichen auch 409 – dürfen nicht durch eigene Fehlerseiten des Proxys ersetzt werden; die Programme werten sie aus.
 - Den Kopf `Authorization` unverändert weitergeben, in Antworten auch `WWW-Authenticate`.
 - **Alle Pfade des Hostnamens an den Container geben**, nicht nur `/mcp` und `/api/v1`: Die Anmeldung über OAuth braucht `/.well-known/…`, `/authorize`, `/token` und `/register`.

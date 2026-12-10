@@ -2,6 +2,30 @@
 
 Was sich mit jeder Version geändert hat. Steht unter **Status** ein Hinweis, lesen Sie ihn vor dem Update; wie das Update selbst abläuft, steht unter [Aktualisieren](aktualisieren.html).
 
+## NETbrain 0.7.4
+
+**Stand:** 10. Dezember 2026
+
+**Status:** Keine Eingriffe nötig. NETbrain und der Container der Schnittstelle werden zusammen aktualisiert. Wer Bilder
+über die Schnittstelle einreichen will, lässt am Reverse-Proxy Körper bis 6 MiB zu.
+
+### Schnittstelle
+
+- **Bilder beim Einreichen.** Ein Beitrag bringt mit `bilder` bis zu vier Bilder mit (PNG, JPEG, WebP, je höchstens
+  1 MB, als Base64-Text). Im Text steht jedes an seiner Stelle als `![Beschreibung](bild:1)`. Die Wissenspflege sieht
+  die Bilder vor der Freigabe. Bei der Art `korrektur` gibt es keine Bilder.
+- **Art `ueberarbeitung`.** Ein angeschlossenes Programm reicht den ganzen neuen Text einer bestehenden Seite ein. Er
+  wartet als Änderungsvorschlag mit Gegenüberstellung in der Wissensprüfung; veröffentlicht wird erst nach der
+  Freigabe. Ein unveränderter Text wird abgewiesen.
+- **OAuth-Verbindung auf Ordner beschränken.** Auf der Zustimmungsseite lässt sich unter „Auf einzelne Ordner beschränken“
+  wählen, welche Ordner des Bereichs das Programm sieht. Ohne Auswahl gilt wie bisher der ganze Bereich.
+
+### Wissen pflegen
+
+- **Bilder verschieben und entfernen.** Der Editor listet unter „Bilder im Text“ jedes Bild mit Vorschau. Die Pfeile
+  schieben es um einen Absatz nach oben oder unten, „Entfernen“ nimmt es aus dem Text. Gültig wird beides mit dem
+  Speichern.
+
 ## NETbrain 0.7.3
 
 **Stand:** 10. Dezember 2026

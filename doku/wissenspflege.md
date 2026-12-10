@@ -31,7 +31,7 @@ Eine **Ergänzung** kommt von einem Programm über die [Schnittstelle](schnittst
 
 Auf jeder Wissensseite stehen neben dem Titel:
 
-- **Bearbeiten** — Titel, Ordner, Kurzfassung, Tags, Verantwortliche, Prüftermin und Inhalt; Bilder lassen sich einsetzen. Ein **Originaldokument** (PDF, Bild oder Textdatei bis 10 MB) hängen Sie hier nachträglich an oder ersetzen es. Querverweise schreiben Sie als `[[Seitentitel]]`. Offene Korrekturmeldungen können Sie beim Speichern als erledigt abhaken.
+- **Bearbeiten** — Titel, Ordner, Kurzfassung, Tags, Verantwortliche, Prüftermin und Inhalt; Bilder lassen sich einsetzen. Unter **Bilder im Text** schieben Sie ein Bild um einen Absatz nach oben oder unten oder nehmen es aus dem Text. Ein **Originaldokument** (PDF, Bild oder Textdatei bis 10 MB) hängen Sie hier nachträglich an oder ersetzen es. Querverweise schreiben Sie als `[[Seitentitel]]`. Offene Korrekturmeldungen können Sie beim Speichern als erledigt abhaken.
 - **Verlauf** — frühere Stände im Vorher-Nachher-Vergleich, mit **Auf diesen Stand zurücksetzen**. NETbrain hebt in der Vorgabe 20 Stände je Seite auf.
 - **Als geprüft markieren** — bestätigt die Seite fachlich und setzt „Geprüft“ auf heute, ohne den Inhalt zu ändern.
 - **Prüfung jetzt fällig** — merkt die Seite mit einem kurzen Hinweis zur Prüfung vor. Sie steht sofort unter **Qualität**, der Hinweis erscheint auf der Seite und an Chat-Antworten, die sie als Quelle nennen. **Als geprüft markieren** oder ein neuer Prüftermin erledigt ihn.

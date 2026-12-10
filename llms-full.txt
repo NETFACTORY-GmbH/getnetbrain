@@ -2,7 +2,7 @@
 
 > NETbrain ist eine Wissensplattform für Unternehmen von der NETFACTORY GmbH Internet Service (Fürstenau). Teams erfassen Firmenwissen, Kuratoren prüfen und geben es frei, alle finden es wieder – per Stichwortsuche ohne KI oder im KI-Chat. NETbrain läuft als Container auf dem Server des Kunden; der KI-Anbieter ist frei wählbar (eigenes Modell oder Cloud).
 
-Aktueller Stand: Version 0.7.3, Alpha in der Pilotphase. Sprache von Produkt und Dokumentation: Deutsch.
+Aktueller Stand: Version 0.7.4, Alpha in der Pilotphase. Sprache von Produkt und Dokumentation: Deutsch.
 
 ## Kurzfakten
 
@@ -27,7 +27,7 @@ Aktueller Stand: Version 0.7.3, Alpha in der Pilotphase. Sprache von Produkt und
 
 # NETbrain-Dokumentation
 
-Hier finden Sie alles, um NETbrain zu installieren, einzurichten, im Team zu nutzen und dauerhaft zu betreiben. Die Dokumentation beschreibt NETbrain 0.7.3.
+Hier finden Sie alles, um NETbrain zu installieren, einzurichten, im Team zu nutzen und dauerhaft zu betreiben. Die Dokumentation beschreibt NETbrain 0.7.4.
 
 <div class="karten">
 <a class="karte" href="installation.html"><b>In 45 Minuten startklar</b><span>Ein Befehl auf dem Server, danach führt ein Assistent im Browser durch die Einrichtung.</span></a>
@@ -137,7 +137,7 @@ Am Ende stehen das **Einrichtungs-Token** und die Adresse, unter der es weiterge
 Die Version steckt im Link:
 
 ```
-curl -fsSL https://getnetbrain.netfactory.de/install.sh@0.7.3 | sudo bash
+curl -fsSL https://getnetbrain.netfactory.de/install.sh@0.7.4 | sudo bash
 ```
 
 ### Proxy auf einem anderen Rechner
@@ -441,7 +441,7 @@ Eine **Ergänzung** kommt von einem Programm über die [Schnittstelle](schnittst
 
 Auf jeder Wissensseite stehen neben dem Titel:
 
-- **Bearbeiten** — Titel, Ordner, Kurzfassung, Tags, Verantwortliche, Prüftermin und Inhalt; Bilder lassen sich einsetzen. Ein **Originaldokument** (PDF, Bild oder Textdatei bis 10 MB) hängen Sie hier nachträglich an oder ersetzen es. Querverweise schreiben Sie als `[[Seitentitel]]`. Offene Korrekturmeldungen können Sie beim Speichern als erledigt abhaken.
+- **Bearbeiten** — Titel, Ordner, Kurzfassung, Tags, Verantwortliche, Prüftermin und Inhalt; Bilder lassen sich einsetzen. Unter **Bilder im Text** schieben Sie ein Bild um einen Absatz nach oben oder unten oder nehmen es aus dem Text. Ein **Originaldokument** (PDF, Bild oder Textdatei bis 10 MB) hängen Sie hier nachträglich an oder ersetzen es. Querverweise schreiben Sie als `[[Seitentitel]]`. Offene Korrekturmeldungen können Sie beim Speichern als erledigt abhaken.
 - **Verlauf** — frühere Stände im Vorher-Nachher-Vergleich, mit **Auf diesen Stand zurücksetzen**. NETbrain hebt in der Vorgabe 20 Stände je Seite auf.
 - **Als geprüft markieren** — bestätigt die Seite fachlich und setzt „Geprüft“ auf heute, ohne den Inhalt zu ändern.
 - **Prüfung jetzt fällig** — merkt die Seite mit einem kurzen Hinweis zur Prüfung vor. Sie steht sofort unter **Qualität**, der Hinweis erscheint auf der Seite und an Chat-Antworten, die sie als Quelle nennen. **Als geprüft markieren** oder ein neuer Prüftermin erledigt ihn.
@@ -877,7 +877,7 @@ Wer in NETbrain schon angemeldet ist, bestätigt nur mit dem Passwort. Auf der Z
 ### Verbindungen
 
 - Eine Verbindung steht wie ein Token unter **Mein Konto → Zugriffstoken** und unter **Administration → Schnittstelle**, als „Verbindung über OAuth“, und wird dort widerrufen.
-- Sie liest den ganzen Bereich; eine Beschränkung auf einzelne Ordner gibt es nur bei Zugriffstoken.
+- Beim Zustimmen lässt sie sich unter **Auf einzelne Ordner beschränken** auf Ordner des Bereichs begrenzen; ohne Auswahl liest sie den ganzen Bereich. Die Auswahl steht bei der Verbindung und gilt, bis sie widerrufen wird.
 - Sie endet 30 Tage nach der letzten Nutzung. Das Programm erneuert seinen Zugang selbst, stündlich.
 - Je Konto bestehen höchstens 10 Verbindungen; eine weitere ersetzt die am längsten ungenutzte.
 - Passwort- oder Faktorwechsel und Sperren des Kontos wirken wie bei Token.
@@ -896,6 +896,7 @@ Ein Programm mit dem Recht zum Einreichen legt fertige Beiträge in den Eingang.
 | `neu` | Es gibt noch keine passende Seite. | Einen Vorschlag für eine neue Seite. |
 | `ergaenzung` | Der Beitrag gehört an eine bestehende Seite; die Seite ist nicht falsch. | Eine **Ergänzung** zur Seite, zum Anhängen oder Einarbeiten. |
 | `korrektur` | Die bestehende Seite ist veraltet oder fehlerhaft. | Eine **Korrekturanfrage**; die Seite gilt bis zur Erledigung als gemeldet. |
+| `ueberarbeitung` | Die Seite soll als Ganzes neu gefasst werden; `text` ist ihr vollständiger neuer Text. | Eine **Änderung** im Vorher-Nachher-Vergleich. Freigeben ersetzt den Text; wurde die Seite inzwischen geändert, lässt sich der Vorschlag nur noch ablehnen. |
 
 - **Erst suchen, dann einreichen.** Gibt es zu einer neuen Seite schon ähnliche, schreibt NETbrain nichts und nennt sie in der Antwort. Das Programm reicht dann zur passenden Seite ein oder wiederholt den Aufruf mit `trotzdemNeu`.
 - **Nichts doppelt.** Derselbe Beleg mit demselben Titel vom selben Konto und ein textgleicher Beitrag werden abgewiesen, solange der erste im Eingang wartet (409 `schon-eingereicht`). Aus einem Anlass können mehrere Beiträge mit verschiedenen Titeln entstehen.
@@ -921,12 +922,13 @@ Hat das Token das Recht, listet der MCP-Server zwei weitere Werkzeuge:
 | `text` | Pflicht. Der fertige Beitrag als Markdown. |
 | `titel` | Pflicht bei einer neuen Seite, höchstens 200 Zeichen. |
 | `seite` | Kennung der bestehenden Seite (`slug` aus Suche oder Seitenliste). |
-| `art` | `neu`, `ergaenzung` oder `korrektur`. Ohne Angabe gilt `neu`, mit `seite` gilt `ergaenzung`. |
+| `art` | `neu`, `ergaenzung`, `korrektur` oder `ueberarbeitung`. Ohne Angabe gilt `neu`, mit `seite` gilt `ergaenzung`. |
 | `kurzfassung` | Optional, eine Zeile. |
 | `tags` | Optional, höchstens 12; nur bei einer neuen Seite. |
 | `beleg` | Optional, Verweis auf den Anlass, höchstens 100 Zeichen. |
 | `ordner` | Optional, nur bei einer neuen Seite: vorgeschlagener Ordner, ein `pfad` aus `GET /api/v1/ordner`. |
 | `kategorie` | Optional, nur bei einer neuen Seite: eine `kategorie` aus `GET /api/v1/regeln`. |
+| `bilder` | Optional, höchstens 4 Bilder (PNG, JPEG, WebP, je höchstens 1 MB) als Base64-Text. Im Text steht jedes an seiner Stelle als `![Beschreibung](bild:1)`, `![Beschreibung](bild:2)` … in der Reihenfolge der Liste. Nicht bei `korrektur`. Der Körper darf dann bis 6 MiB groß sein. |
 | `trotzdemNeu` | `true` reicht eine neue Seite ein, obwohl es ähnliche gibt. |
 
 ```
@@ -997,6 +999,7 @@ Gewährleistung und Haftung richten sich nach der Vereinbarung, unter der Sie NE
 Der Container spricht HTTP und ist nur auf dem Server selbst erreichbar. Für Programme von außen stellen Sie Ihren Reverse-Proxy mit TLS und eigenem Hostnamen davor, etwa `api.ihre-firma.de` → `127.0.0.1:8081`, und tragen die öffentliche Adresse unter **Administration → Schnittstelle** ein. NETbrain zeigt sie dann in der Anleitung neben den Zugriffstoken.
 
 - **Ohne TLS nicht veröffentlichen.** Die Token stehen in jedem Aufruf.
+- **Körper bis 6 MiB zulassen**, wenn Beiträge mit Bildern eingereicht werden (`POST /api/v1/einreichungen` und `/mcp`). Manche Proxys begrenzen ohne eigene Einstellung auf 1 MiB.
 - **Fehlerantworten unverändert durchreichen.** Status und Körper von 400, 401, 403 und 404 – beim Einreichen auch 409 – dürfen nicht durch eigene Fehlerseiten des Proxys ersetzt werden; die Programme werten sie aus.
 - Den Kopf `Authorization` unverändert weitergeben, in Antworten auch `WWW-Authenticate`.
 - **Alle Pfade des Hostnamens an den Container geben**, nicht nur `/mcp` und `/api/v1`: Die Anmeldung über OAuth braucht `/.well-known/…`, `/authorize`, `/token` und `/register`.
@@ -1294,7 +1297,7 @@ Der Installer erkennt die vorhandene Installation, lässt die Daten stehen und w
 Eine bestimmte Version installieren Sie mit dem versionierten Link:
 
 ```
-curl -fsSL https://getnetbrain.netfactory.de/install.sh@0.7.3 | sudo bash
+curl -fsSL https://getnetbrain.netfactory.de/install.sh@0.7.4 | sudo bash
 ```
 
 ## Zurück auf die Vorversion
@@ -1630,6 +1633,30 @@ Die letzten Zeilen des Protokolls genügen, `Strg` + `C` beendet die Ausgabe. Un
 # Versionshinweise
 
 Was sich mit jeder Version geändert hat. Steht unter **Status** ein Hinweis, lesen Sie ihn vor dem Update; wie das Update selbst abläuft, steht unter [Aktualisieren](aktualisieren.html).
+
+## NETbrain 0.7.4
+
+**Stand:** 10. Dezember 2026
+
+**Status:** Keine Eingriffe nötig. NETbrain und der Container der Schnittstelle werden zusammen aktualisiert. Wer Bilder
+über die Schnittstelle einreichen will, lässt am Reverse-Proxy Körper bis 6 MiB zu.
+
+### Schnittstelle
+
+- **Bilder beim Einreichen.** Ein Beitrag bringt mit `bilder` bis zu vier Bilder mit (PNG, JPEG, WebP, je höchstens
+  1 MB, als Base64-Text). Im Text steht jedes an seiner Stelle als `![Beschreibung](bild:1)`. Die Wissenspflege sieht
+  die Bilder vor der Freigabe. Bei der Art `korrektur` gibt es keine Bilder.
+- **Art `ueberarbeitung`.** Ein angeschlossenes Programm reicht den ganzen neuen Text einer bestehenden Seite ein. Er
+  wartet als Änderungsvorschlag mit Gegenüberstellung in der Wissensprüfung; veröffentlicht wird erst nach der
+  Freigabe. Ein unveränderter Text wird abgewiesen.
+- **OAuth-Verbindung auf Ordner beschränken.** Auf der Zustimmungsseite lässt sich unter „Auf einzelne Ordner beschränken“
+  wählen, welche Ordner des Bereichs das Programm sieht. Ohne Auswahl gilt wie bisher der ganze Bereich.
+
+### Wissen pflegen
+
+- **Bilder verschieben und entfernen.** Der Editor listet unter „Bilder im Text“ jedes Bild mit Vorschau. Die Pfeile
+  schieben es um einen Absatz nach oben oder unten, „Entfernen“ nimmt es aus dem Text. Gültig wird beides mit dem
+  Speichern.
 
 ## NETbrain 0.7.3
 

@@ -2,6 +2,27 @@
 
 Was sich mit jeder Version geändert hat. Steht unter **Status** ein Hinweis, lesen Sie ihn vor dem Update; wie das Update selbst abläuft, steht unter [Aktualisieren](aktualisieren.html).
 
+## NETbrain 0.7.5
+
+**Stand:** 15. Dezember 2026
+
+**Status:** Ein Handgriff am Reverse-Proxy vor NETbrain: den Pfad `/api/dienst/` von außen sperren (Dokumentation,
+Reverse-Proxy, Punkt 9). NETbrain und der Container der Schnittstelle werden zusammen aktualisiert.
+
+### Sicherheit der Schnittstelle
+
+- **Zustimmung beim Verbinden eines Programms.** Die Seite warnt jetzt bei jedem Ziel: Zustimmen soll nur, wer die
+  Verbindung gerade selbst gestartet hat. Wer den Link von jemand anderem bekommen hat, lehnt ab.
+- **Interne Dienstroute.** NETbrain prüft die Signaturköpfe, bevor es den Inhalt einer Anfrage liest, liest höchstens
+  vier große Anfragen zugleich und bricht nach 30 Sekunden ab. Die Sperre am Reverse-Proxy bleibt trotzdem nötig.
+- **Registrierung von Programmen.** Die Ablage lässt sich durch viele Registrierungen nicht mehr füllen. Ein Programm,
+  das sich bei jeder Verbindung mit einem anderen lokalen Port meldet, steht nur noch einmal in der Liste.
+
+### Schnittstelle
+
+- **Verständliche Ablehnungen.** Eine unveränderte Überarbeitung und eine erschöpfte Tagesquote für Bilder kommen
+  jetzt mit ihrer Meldung beim Programm an, nicht mehr als Störung der Kopplung oder als „in 60 Sekunden erneut“.
+
 ## NETbrain 0.7.4
 
 **Stand:** 10. Dezember 2026

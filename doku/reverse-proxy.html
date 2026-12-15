@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reverse-Proxy — NETbrain-Dokumentation</title>
-<meta name="description" content="Acht Anforderungen an den Reverse-Proxy vor NETbrain, mit vollständigem nginx-Beispiel.">
+<meta name="description" content="Neun Anforderungen an den Reverse-Proxy vor NETbrain, mit vollständigem nginx-Beispiel.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://getnetbrain.netfactory.de/doku/reverse-proxy.html">
 <link rel="alternate" type="text/markdown" href="reverse-proxy.md" title="Diese Seite als Markdown">
@@ -17,13 +17,13 @@
 <meta property="og:site_name" content="NETbrain">
 <meta property="og:url" content="https://getnetbrain.netfactory.de/doku/reverse-proxy.html">
 <meta property="og:title" content="Reverse-Proxy — NETbrain-Dokumentation">
-<meta property="og:description" content="Acht Anforderungen an den Reverse-Proxy vor NETbrain, mit vollständigem nginx-Beispiel.">
+<meta property="og:description" content="Neun Anforderungen an den Reverse-Proxy vor NETbrain, mit vollständigem nginx-Beispiel.">
 <meta property="og:image" content="https://getnetbrain.netfactory.de/bilder/og-image-1200.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="NETbrain – Wissensplattform auf Ihrem eigenen Server">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://getnetbrain.netfactory.de/doku/reverse-proxy.html#artikel", "headline": "Reverse-Proxy", "description": "Acht Anforderungen an den Reverse-Proxy vor NETbrain, mit vollständigem nginx-Beispiel.", "url": "https://getnetbrain.netfactory.de/doku/reverse-proxy.html", "inLanguage": "de", "image": "https://getnetbrain.netfactory.de/bilder/og-image-1200.png", "version": "0.7.4", "isPartOf": {"@id": "https://getnetbrain.netfactory.de/#website"}, "about": {"@id": "https://getnetbrain.netfactory.de/#software"}, "publisher": {"@id": "https://getnetbrain.netfactory.de/#netfactory"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "NETbrain", "item": "https://getnetbrain.netfactory.de/"}, {"@type": "ListItem", "position": 2, "name": "Dokumentation", "item": "https://getnetbrain.netfactory.de/doku/"}, {"@type": "ListItem", "position": 3, "name": "Reverse-Proxy", "item": "https://getnetbrain.netfactory.de/doku/reverse-proxy.html"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://getnetbrain.netfactory.de/doku/reverse-proxy.html#artikel", "headline": "Reverse-Proxy", "description": "Neun Anforderungen an den Reverse-Proxy vor NETbrain, mit vollständigem nginx-Beispiel.", "url": "https://getnetbrain.netfactory.de/doku/reverse-proxy.html", "inLanguage": "de", "image": "https://getnetbrain.netfactory.de/bilder/og-image-1200.png", "version": "0.7.5", "isPartOf": {"@id": "https://getnetbrain.netfactory.de/#website"}, "about": {"@id": "https://getnetbrain.netfactory.de/#software"}, "publisher": {"@id": "https://getnetbrain.netfactory.de/#netfactory"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "NETbrain", "item": "https://getnetbrain.netfactory.de/"}, {"@type": "ListItem", "position": 2, "name": "Dokumentation", "item": "https://getnetbrain.netfactory.de/doku/"}, {"@type": "ListItem", "position": 3, "name": "Reverse-Proxy", "item": "https://getnetbrain.netfactory.de/doku/reverse-proxy.html"}]}]}</script>
 <link rel="preload" href="../schriften/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="doku.css">
 </head>
@@ -35,7 +35,7 @@
     <nav aria-label="Hauptnavigation">
       <a href="../">Produkt</a>
       <a href="../#selbst-starten">Selbst testen</a>
-      <a href="versionen.html">Version 0.7.4</a>
+      <a href="versionen.html">Version 0.7.5</a>
       <a class="knopf" href="mailto:info@netfactory.de?subject=NETbrain%20%E2%80%93%20Frage%20zur%20Dokumentation">Frage stellen</a>
     </nav>
   </div>
@@ -56,7 +56,7 @@
     <p class="brotkrumen"><a href="../">NETbrain</a><span aria-hidden="true">/</span><a href="index.html">Dokumentation</a><span aria-hidden="true">/</span><span>Betrieb</span></p>
     <h1>Reverse-Proxy</h1>
 <p class="einleitung">NETbrain spricht im Container HTTP und wird nur auf <code>127.0.0.1:4321</code> veröffentlicht. Zwischen Ihren Anwendern und NETbrain steht ein Reverse-Proxy, den Sie stellen — nginx, Apache, HAProxy, Traefik oder die Appliance, die bei Ihnen ohnehin davorsteht. NETbrain bringt keinen mit und beschafft kein Zertifikat.</p>
-<h2 id="die-acht-punkte">Die acht Punkte<a class="anker" href="#die-acht-punkte" aria-label="Verweis auf diesen Abschnitt">#</a></h2>
+<h2 id="die-neun-punkte">Die neun Punkte<a class="anker" href="#die-neun-punkte" aria-label="Verweis auf diesen Abschnitt">#</a></h2>
 <p>Hinter jedem steht, was passiert, wenn er fehlt.</p>
 <h3 id="1-tls-beenden-zertifikat-beschaffen-und-erneuern">1. TLS beenden, Zertifikat beschaffen und erneuern<a class="anker" href="#1-tls-beenden-zertifikat-beschaffen-und-erneuern" aria-label="Verweis auf diesen Abschnitt">#</a></h3>
 <p>NETbrain setzt sein Sitzungscookie als <code>secure</code>; über HTTP verwirft der Browser es wortlos. Die Anmeldeseite erscheint dann nach richtigem Passwort einfach wieder. Ein abgelaufenes Zertifikat wirkt genauso — die Erneuerung gehört in Ihre Überwachung.</p>
@@ -74,10 +74,12 @@
 <p>(<code>NETBRAIN_ALLOWED_HOSTS</code>, siehe <a href="installation.html#dns-name-und-proxy-kette-eintragen">Installation</a>). Fehlt er, antwortet NETbrain mit <strong>421</strong>. Den <code>Host</code>-Header reicht der Proxy unverändert weiter.</p>
 <h3 id="8-node-env-production-nicht-ueberschreiben">8. <code>NODE_ENV=production</code> nicht überschreiben<a class="anker" href="#8-node-env-production-nicht-ueberschreiben" aria-label="Verweis auf diesen Abschnitt">#</a></h3>
 <p>Das Image setzt den Wert; ohne ihn ist das Sitzungscookie nicht <code>secure</code>.</p>
+<h3 id="dienstroute">9. <code>/api/dienst/</code> von außen sperren<a class="anker" href="#dienstroute" aria-label="Verweis auf diesen Abschnitt">#</a></h3>
+<p>Diesen Pfad ruft nur der Container der <a href="schnittstelle.html">Schnittstelle</a>, direkt auf dem Server und am Proxy vorbei. Er ist allein durch eine Signatur geschützt. Bleibt er von außen erreichbar, kann jeder ihn mit Anfragen belegen; Beiträge mit Bildern scheitern dann, solange das anhält. Sperren Sie ihn auch, wenn Sie die Schnittstelle nicht nutzen.</p>
 <p>Nicht nötig: eine längere Wartezeit. Lange KI-Aufgaben wie das Aufbereiten eines Scans senden alle zehn Sekunden ein Lebenszeichen; die Voreinstellung üblicher Proxys (nginx: 60 s) reicht.</p>
 <p>Empfohlen: Richten Sie die Healthprobe des Proxys auf <code>/api/ready</code>. (Nicht auf <code>/api/health</code>: Das meldet bei fehlender Lizenz 503, und der Proxy sperrte die Installation dann von ihrer eigenen Lizenzseite aus.) Dann nimmt er NETbrain während eines Updates kurz aus dem Verkehr.</p>
 <h2 id="beispiel-fuer-nginx">Beispiel für nginx<a class="anker" href="#beispiel-fuer-nginx" aria-label="Verweis auf diesen Abschnitt">#</a></h2>
-<p>Deckt die Punkte 1 bis 5 ab:</p>
+<p>Deckt die Punkte 1 bis 5 und 9 ab:</p>
 <div class="codeblock"><pre><code>server {
   listen 443 ssl;
   server_name netbrain.ihre-firma.de;
@@ -87,6 +89,8 @@
 
   add_header Strict-Transport-Security &quot;max-age=31536000; includeSubDomains&quot; always;
   client_max_body_size 12m;
+
+  location /api/dienst/ { return 404; }
 
   location / {
     proxy_pass http://127.0.0.1:4321;
@@ -108,7 +112,7 @@ sudo iptables -I DOCKER-USER -i &lt;externes-interface&gt; -s &lt;ip-des-proxys&
 sudo iptables -I DOCKER-USER -i &lt;externes-interface&gt; -p tcp --dport 4321 -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT</code></pre><button type="button" class="kopieren" aria-label="Befehl kopieren"><svg class="bereit" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg><svg class="fertig" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></button></div>
 <p><code>-I</code> fügt vorn ein; die zuletzt gesetzte Regel gilt zuerst. Docker legt die Kette bei jedem Start neu an — machen Sie die Regeln mit dem Mittel Ihrer Distribution dauerhaft, und zwar nach <code>docker.service</code>.</p>
 <h2 id="nachweisen">Nachweisen statt annehmen<a class="anker" href="#nachweisen" aria-label="Verweis auf diesen Abschnitt">#</a></h2>
-<p>Vier Punkte lassen sich in je einer Minute belegen:</p>
+<p>Fünf Punkte lassen sich in je einer Minute belegen:</p>
 <div class="codeblock"><pre><code># Zertifikat gültig und HSTS kommt an
 curl -sI https://netbrain.ihre-firma.de/login | grep -i strict-transport
 
@@ -116,12 +120,15 @@ curl -sI https://netbrain.ihre-firma.de/login | grep -i strict-transport
 curl -m 5 http://&lt;server-ip&gt;:4321/api/health
 
 # Healthprobe über den Proxy
-curl -s https://netbrain.ihre-firma.de/api/health</code></pre><button type="button" class="kopieren" aria-label="Befehl kopieren"><svg class="bereit" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg><svg class="fertig" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></button></div>
-<p>Den vierten Punkt prüfen Sie im Browser: Werfen Sie eine Datei von etwa 10 MB als Firmenwissen ein. Kommt eine Fehlerseite Ihres Proxys statt einer Meldung von NETbrain, ist das Body-Limit zu eng.</p>
+curl -s https://netbrain.ihre-firma.de/api/health
+
+# Dienstroute von außen gesperrt (die Antwort darf nicht „signatur-ungueltig“ enthalten)
+curl -s -X POST -H &#x27;Content-Type: application/json&#x27; -d &#x27;{}&#x27; https://netbrain.ihre-firma.de/api/dienst/v1/status</code></pre><button type="button" class="kopieren" aria-label="Befehl kopieren"><svg class="bereit" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg><svg class="fertig" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></button></div>
+<p>Den fünften Punkt prüfen Sie im Browser: Werfen Sie eine Datei von etwa 10 MB als Firmenwissen ein. Kommt eine Fehlerseite Ihres Proxys statt einer Meldung von NETbrain, ist das Body-Limit zu eng.</p>
     <nav class="blaettern" aria-label="Weiterblättern"><a class="zurueck" href="lizenz.html"><span>Zurück</span><b>Lizenz</b></a><a class="weiter" href="sicherung.html"><span>Weiter</span><b>Sicherung und Wiederherstellung</b></a></nav>
-    <p class="stand">Stand: NETbrain 0.7.4. Fehlt etwas oder stimmt etwas nicht? <a href="mailto:info@netfactory.de?subject=NETbrain-Dokumentation%3A%20reverse-proxy">Schreiben Sie uns.</a></p>
+    <p class="stand">Stand: NETbrain 0.7.5. Fehlt etwas oder stimmt etwas nicht? <a href="mailto:info@netfactory.de?subject=NETbrain-Dokumentation%3A%20reverse-proxy">Schreiben Sie uns.</a></p>
   </main>
-  <aside class="auf-dieser-seite" aria-label="Auf dieser Seite"><p>Auf dieser Seite</p><ul><li><a href="#die-acht-punkte">Die acht Punkte</a></li><li><a href="#beispiel-fuer-nginx">Beispiel für nginx</a></li><li><a href="#firewall-wenn-der-proxy-woanders-steht">Firewall, wenn der Proxy woanders steht</a></li><li><a href="#nachweisen">Nachweisen statt annehmen</a></li></ul></aside>
+  <aside class="auf-dieser-seite" aria-label="Auf dieser Seite"><p>Auf dieser Seite</p><ul><li><a href="#die-neun-punkte">Die neun Punkte</a></li><li><a href="#beispiel-fuer-nginx">Beispiel für nginx</a></li><li><a href="#firewall-wenn-der-proxy-woanders-steht">Firewall, wenn der Proxy woanders steht</a></li><li><a href="#nachweisen">Nachweisen statt annehmen</a></li></ul></aside>
 </div>
 <footer>
   <div class="fuss">

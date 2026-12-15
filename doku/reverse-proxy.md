@@ -2,7 +2,7 @@
 
 NETbrain spricht im Container HTTP und wird nur auf `127.0.0.1:4321` veröffentlicht. Zwischen Ihren Anwendern und NETbrain steht ein Reverse-Proxy, den Sie stellen — nginx, Apache, HAProxy, Traefik oder die Appliance, die bei Ihnen ohnehin davorsteht. NETbrain bringt keinen mit und beschafft kein Zertifikat.
 
-## Die acht Punkte
+## Die neun Punkte
 
 Hinter jedem steht, was passiert, wenn er fehlt.
 
@@ -38,13 +38,17 @@ Steht der Proxy auf demselben Server, erledigt das der Installer. Steht er auf e
 
 Das Image setzt den Wert; ohne ihn ist das Sitzungscookie nicht `secure`.
 
+### 9. `/api/dienst/` von außen sperren
+
+Diesen Pfad ruft nur der Container der [Schnittstelle](schnittstelle.html), direkt auf dem Server und am Proxy vorbei. Er ist allein durch eine Signatur geschützt. Bleibt er von außen erreichbar, kann jeder ihn mit Anfragen belegen; Beiträge mit Bildern scheitern dann, solange das anhält. Sperren Sie ihn auch, wenn Sie die Schnittstelle nicht nutzen.
+
 Nicht nötig: eine längere Wartezeit. Lange KI-Aufgaben wie das Aufbereiten eines Scans senden alle zehn Sekunden ein Lebenszeichen; die Voreinstellung üblicher Proxys (nginx: 60 s) reicht.
 
 Empfohlen: Richten Sie die Healthprobe des Proxys auf `/api/ready`. (Nicht auf `/api/health`: Das meldet bei fehlender Lizenz 503, und der Proxy sperrte die Installation dann von ihrer eigenen Lizenzseite aus.) Dann nimmt er NETbrain während eines Updates kurz aus dem Verkehr.
 
 ## Beispiel für nginx
 
-Deckt die Punkte 1 bis 5 ab:
+Deckt die Punkte 1 bis 5 und 9 ab:
 
 ```
 server {
@@ -56,6 +60,8 @@ server {
 
   add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
   client_max_body_size 12m;
+
+  location /api/dienst/ { return 404; }
 
   location / {
     proxy_pass http://127.0.0.1:4321;
@@ -86,7 +92,7 @@ sudo iptables -I DOCKER-USER -i <externes-interface> -p tcp --dport 4321 -m conn
 
 ## Nachweisen statt annehmen
 
-Vier Punkte lassen sich in je einer Minute belegen:
+Fünf Punkte lassen sich in je einer Minute belegen:
 
 ```
 # Zertifikat gültig und HSTS kommt an
@@ -97,6 +103,9 @@ curl -m 5 http://<server-ip>:4321/api/health
 
 # Healthprobe über den Proxy
 curl -s https://netbrain.ihre-firma.de/api/health
+
+# Dienstroute von außen gesperrt (die Antwort darf nicht „signatur-ungueltig“ enthalten)
+curl -s -X POST -H 'Content-Type: application/json' -d '{}' https://netbrain.ihre-firma.de/api/dienst/v1/status
 ```
 
-Den vierten Punkt prüfen Sie im Browser: Werfen Sie eine Datei von etwa 10 MB als Firmenwissen ein. Kommt eine Fehlerseite Ihres Proxys statt einer Meldung von NETbrain, ist das Body-Limit zu eng.
+Den fünften Punkt prüfen Sie im Browser: Werfen Sie eine Datei von etwa 10 MB als Firmenwissen ein. Kommt eine Fehlerseite Ihres Proxys statt einer Meldung von NETbrain, ist das Body-Limit zu eng.

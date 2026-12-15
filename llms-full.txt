@@ -2,7 +2,7 @@
 
 > NETbrain ist eine Wissensplattform für Unternehmen von der NETFACTORY GmbH Internet Service (Fürstenau). Teams erfassen Firmenwissen, Kuratoren prüfen und geben es frei, alle finden es wieder – per Stichwortsuche ohne KI oder im KI-Chat. NETbrain läuft als Container auf dem Server des Kunden; der KI-Anbieter ist frei wählbar (eigenes Modell oder Cloud).
 
-Aktueller Stand: Version 0.7.4, Alpha in der Pilotphase. Sprache von Produkt und Dokumentation: Deutsch.
+Aktueller Stand: Version 0.7.5, Alpha in der Pilotphase. Sprache von Produkt und Dokumentation: Deutsch.
 
 ## Kurzfakten
 
@@ -27,7 +27,7 @@ Aktueller Stand: Version 0.7.4, Alpha in der Pilotphase. Sprache von Produkt und
 
 # NETbrain-Dokumentation
 
-Hier finden Sie alles, um NETbrain zu installieren, einzurichten, im Team zu nutzen und dauerhaft zu betreiben. Die Dokumentation beschreibt NETbrain 0.7.4.
+Hier finden Sie alles, um NETbrain zu installieren, einzurichten, im Team zu nutzen und dauerhaft zu betreiben. Die Dokumentation beschreibt NETbrain 0.7.5.
 
 <div class="karten">
 <a class="karte" href="installation.html"><b>In 45 Minuten startklar</b><span>Ein Befehl auf dem Server, danach führt ein Assistent im Browser durch die Einrichtung.</span></a>
@@ -99,7 +99,7 @@ NETbrain spricht im Container HTTP und ist nur auf `127.0.0.1` erreichbar. Davor
 > [!WICHTIG] Ohne HTTPS keine Anmeldung
 > Das Sitzungscookie von NETbrain ist `secure`. Über reines HTTP verwirft es der Browser, und die Anmeldung scheitert trotz richtigem Passwort.
 
-Was der Proxy genau leisten muss — acht Punkte samt nginx-Beispiel — steht unter [Reverse-Proxy](reverse-proxy.html). Klären Sie vorab mit Ihrem Netzbetrieb, wer was einrichtet.
+Was der Proxy genau leisten muss — neun Punkte samt nginx-Beispiel — steht unter [Reverse-Proxy](reverse-proxy.html). Klären Sie vorab mit Ihrem Netzbetrieb, wer was einrichtet.
 
 ## Unterlagen und Zugänge
 
@@ -137,7 +137,7 @@ Am Ende stehen das **Einrichtungs-Token** und die Adresse, unter der es weiterge
 Die Version steckt im Link:
 
 ```
-curl -fsSL https://getnetbrain.netfactory.de/install.sh@0.7.4 | sudo bash
+curl -fsSL https://getnetbrain.netfactory.de/install.sh@0.7.5 | sudo bash
 ```
 
 ### Proxy auf einem anderen Rechner
@@ -1072,7 +1072,7 @@ Unter `/lizenz` steht im aufklappbaren Bereich **Kennungen für den Support** di
 
 NETbrain spricht im Container HTTP und wird nur auf `127.0.0.1:4321` veröffentlicht. Zwischen Ihren Anwendern und NETbrain steht ein Reverse-Proxy, den Sie stellen — nginx, Apache, HAProxy, Traefik oder die Appliance, die bei Ihnen ohnehin davorsteht. NETbrain bringt keinen mit und beschafft kein Zertifikat.
 
-## Die acht Punkte
+## Die neun Punkte
 
 Hinter jedem steht, was passiert, wenn er fehlt.
 
@@ -1108,13 +1108,17 @@ Steht der Proxy auf demselben Server, erledigt das der Installer. Steht er auf e
 
 Das Image setzt den Wert; ohne ihn ist das Sitzungscookie nicht `secure`.
 
+### 9. `/api/dienst/` von außen sperren
+
+Diesen Pfad ruft nur der Container der [Schnittstelle](schnittstelle.html), direkt auf dem Server und am Proxy vorbei. Er ist allein durch eine Signatur geschützt. Bleibt er von außen erreichbar, kann jeder ihn mit Anfragen belegen; Beiträge mit Bildern scheitern dann, solange das anhält. Sperren Sie ihn auch, wenn Sie die Schnittstelle nicht nutzen.
+
 Nicht nötig: eine längere Wartezeit. Lange KI-Aufgaben wie das Aufbereiten eines Scans senden alle zehn Sekunden ein Lebenszeichen; die Voreinstellung üblicher Proxys (nginx: 60 s) reicht.
 
 Empfohlen: Richten Sie die Healthprobe des Proxys auf `/api/ready`. (Nicht auf `/api/health`: Das meldet bei fehlender Lizenz 503, und der Proxy sperrte die Installation dann von ihrer eigenen Lizenzseite aus.) Dann nimmt er NETbrain während eines Updates kurz aus dem Verkehr.
 
 ## Beispiel für nginx
 
-Deckt die Punkte 1 bis 5 ab:
+Deckt die Punkte 1 bis 5 und 9 ab:
 
 ```
 server {
@@ -1126,6 +1130,8 @@ server {
 
   add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
   client_max_body_size 12m;
+
+  location /api/dienst/ { return 404; }
 
   location / {
     proxy_pass http://127.0.0.1:4321;
@@ -1156,7 +1162,7 @@ sudo iptables -I DOCKER-USER -i <externes-interface> -p tcp --dport 4321 -m conn
 
 ## Nachweisen statt annehmen
 
-Vier Punkte lassen sich in je einer Minute belegen:
+Fünf Punkte lassen sich in je einer Minute belegen:
 
 ```
 # Zertifikat gültig und HSTS kommt an
@@ -1167,9 +1173,12 @@ curl -m 5 http://<server-ip>:4321/api/health
 
 # Healthprobe über den Proxy
 curl -s https://netbrain.ihre-firma.de/api/health
+
+# Dienstroute von außen gesperrt (die Antwort darf nicht „signatur-ungueltig“ enthalten)
+curl -s -X POST -H 'Content-Type: application/json' -d '{}' https://netbrain.ihre-firma.de/api/dienst/v1/status
 ```
 
-Den vierten Punkt prüfen Sie im Browser: Werfen Sie eine Datei von etwa 10 MB als Firmenwissen ein. Kommt eine Fehlerseite Ihres Proxys statt einer Meldung von NETbrain, ist das Body-Limit zu eng.
+Den fünften Punkt prüfen Sie im Browser: Werfen Sie eine Datei von etwa 10 MB als Firmenwissen ein. Kommt eine Fehlerseite Ihres Proxys statt einer Meldung von NETbrain, ist das Body-Limit zu eng.
 
 ---
 
@@ -1297,7 +1306,7 @@ Der Installer erkennt die vorhandene Installation, lässt die Daten stehen und w
 Eine bestimmte Version installieren Sie mit dem versionierten Link:
 
 ```
-curl -fsSL https://getnetbrain.netfactory.de/install.sh@0.7.4 | sudo bash
+curl -fsSL https://getnetbrain.netfactory.de/install.sh@0.7.5 | sudo bash
 ```
 
 ## Zurück auf die Vorversion
@@ -1633,6 +1642,27 @@ Die letzten Zeilen des Protokolls genügen, `Strg` + `C` beendet die Ausgabe. Un
 # Versionshinweise
 
 Was sich mit jeder Version geändert hat. Steht unter **Status** ein Hinweis, lesen Sie ihn vor dem Update; wie das Update selbst abläuft, steht unter [Aktualisieren](aktualisieren.html).
+
+## NETbrain 0.7.5
+
+**Stand:** 15. Dezember 2026
+
+**Status:** Ein Handgriff am Reverse-Proxy vor NETbrain: den Pfad `/api/dienst/` von außen sperren (Dokumentation,
+Reverse-Proxy, Punkt 9). NETbrain und der Container der Schnittstelle werden zusammen aktualisiert.
+
+### Sicherheit der Schnittstelle
+
+- **Zustimmung beim Verbinden eines Programms.** Die Seite warnt jetzt bei jedem Ziel: Zustimmen soll nur, wer die
+  Verbindung gerade selbst gestartet hat. Wer den Link von jemand anderem bekommen hat, lehnt ab.
+- **Interne Dienstroute.** NETbrain prüft die Signaturköpfe, bevor es den Inhalt einer Anfrage liest, liest höchstens
+  vier große Anfragen zugleich und bricht nach 30 Sekunden ab. Die Sperre am Reverse-Proxy bleibt trotzdem nötig.
+- **Registrierung von Programmen.** Die Ablage lässt sich durch viele Registrierungen nicht mehr füllen. Ein Programm,
+  das sich bei jeder Verbindung mit einem anderen lokalen Port meldet, steht nur noch einmal in der Liste.
+
+### Schnittstelle
+
+- **Verständliche Ablehnungen.** Eine unveränderte Überarbeitung und eine erschöpfte Tagesquote für Bilder kommen
+  jetzt mit ihrer Meldung beim Programm an, nicht mehr als Störung der Kopplung oder als „in 60 Sekunden erneut“.
 
 ## NETbrain 0.7.4
 

@@ -23,7 +23,7 @@ NETbrain spricht im Container HTTP und ist nur auf `127.0.0.1` erreichbar. Davor
 > [!WICHTIG] Ohne HTTPS keine Anmeldung
 > Das Sitzungscookie von NETbrain ist `secure`. Über reines HTTP verwirft es der Browser, und die Anmeldung scheitert trotz richtigem Passwort.
 
-Was der Proxy genau leisten muss — acht Punkte samt nginx-Beispiel — steht unter [Reverse-Proxy](reverse-proxy.html). Klären Sie vorab mit Ihrem Netzbetrieb, wer was einrichtet.
+Was der Proxy genau leisten muss — neun Punkte samt nginx-Beispiel — steht unter [Reverse-Proxy](reverse-proxy.html). Klären Sie vorab mit Ihrem Netzbetrieb, wer was einrichtet.
 
 ## Unterlagen und Zugänge
 

@@ -2,6 +2,24 @@
 
 Was sich mit jeder Version geändert hat. Steht unter **Status** ein Hinweis, lesen Sie ihn vor dem Update; wie das Update selbst abläuft, steht unter [Aktualisieren](aktualisieren.html).
 
+## NETbrain 0.7.6
+
+**Stand:** 15. Dezember 2026
+
+**Status:** Keine Eingriffe nötig. NETbrain und der Container der Schnittstelle werden zusammen aktualisiert.
+Bestehende Verbindungen und Token behalten ihre Rechte; ein auf Ordner beschränktes Token liest keine offenen Fragen mehr.
+
+### Schnittstelle
+
+- **Einreichen wird bewusst vergeben.** Auf der Zustimmungsseite ist das Recht, Beiträge in den Eingang einzureichen,
+  nicht mehr vorangekreuzt. Wer es einem Programm geben will, kreuzt es an.
+- **Offene Fragen nur ohne Ordnerbeschränkung.** Offene Fragen gehören zu keinem Ordner. Ein Token oder eine Verbindung,
+  die auf einzelne Ordner beschränkt ist, liest sie deshalb nicht mehr.
+- **Erneuerung einer Verbindung.** Ein Erneuerungstoken, das NETbrain nie ausgestellt hat, beendet die Verbindung nicht
+  mehr. Wird ein bereits abgelöstes Token erneut vorgelegt, widerruft NETbrain die Verbindung wie bisher.
+- **Grenzen für Bilder.** Die Regeln der Schnittstelle und die Beschreibung des Werkzeugs zum Einreichen nennen jetzt,
+  wie viele Bilder ein Beitrag mitbringen darf und wie groß jedes sein darf.
+
 ## NETbrain 0.7.5
 
 **Stand:** 15. Dezember 2026

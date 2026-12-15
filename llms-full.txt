@@ -2,7 +2,7 @@
 
 > NETbrain ist eine Wissensplattform für Unternehmen von der NETFACTORY GmbH Internet Service (Fürstenau). Teams erfassen Firmenwissen, Kuratoren prüfen und geben es frei, alle finden es wieder – per Stichwortsuche ohne KI oder im KI-Chat. NETbrain läuft als Container auf dem Server des Kunden; der KI-Anbieter ist frei wählbar (eigenes Modell oder Cloud).
 
-Aktueller Stand: Version 0.7.5, Alpha in der Pilotphase. Sprache von Produkt und Dokumentation: Deutsch.
+Aktueller Stand: Version 0.7.6, Alpha in der Pilotphase. Sprache von Produkt und Dokumentation: Deutsch.
 
 ## Kurzfakten
 
@@ -27,7 +27,7 @@ Aktueller Stand: Version 0.7.5, Alpha in der Pilotphase. Sprache von Produkt und
 
 # NETbrain-Dokumentation
 
-Hier finden Sie alles, um NETbrain zu installieren, einzurichten, im Team zu nutzen und dauerhaft zu betreiben. Die Dokumentation beschreibt NETbrain 0.7.5.
+Hier finden Sie alles, um NETbrain zu installieren, einzurichten, im Team zu nutzen und dauerhaft zu betreiben. Die Dokumentation beschreibt NETbrain 0.7.6.
 
 <div class="karten">
 <a class="karte" href="installation.html"><b>In 45 Minuten startklar</b><span>Ein Befehl auf dem Server, danach führt ein Assistent im Browser durch die Einrichtung.</span></a>
@@ -137,7 +137,7 @@ Am Ende stehen das **Einrichtungs-Token** und die Adresse, unter der es weiterge
 Die Version steckt im Link:
 
 ```
-curl -fsSL https://getnetbrain.netfactory.de/install.sh@0.7.5 | sudo bash
+curl -fsSL https://getnetbrain.netfactory.de/install.sh@0.7.6 | sudo bash
 ```
 
 ### Proxy auf einem anderen Rechner
@@ -805,7 +805,7 @@ Zwei weitere Datenarten sind einzeln freizugeben; die Vorgabe ist aus.
 | **Hausregeln der Aufbereitung** | Ihren Zusatz zur Aufbereitung aus **Administration → KI**: Wortwahl, Schreibweisen, Gliederung, Ton. | Token mit dem Recht zum Einreichen |
 | **Offene Fragen** | Fragen aus dem Chat, die das Firmenwissen nicht beantworten konnte, im Wortlaut der Nutzer, mit Häufigkeit und Datum. | Token eines Kontos mit der Rolle Wissenspflege |
 
-Offene Fragen sind nicht an Ordner gebunden: Sie können Themen nennen, deren Seiten nicht im Bereich liegen.
+Offene Fragen sind nicht an Ordner gebunden: Sie können Themen nennen, deren Seiten nicht im Bereich liegen. Ein Token oder eine Verbindung, die auf einzelne Ordner beschränkt ist, liest sie deshalb nicht.
 
 ## Hinweise beim Einschalten
 
@@ -872,7 +872,7 @@ Nach der Zustimmung schickt NETbrain den Browser an die Rückadresse des Program
 
 In einer Claude-Organisation trägt ein Verwalter den Connector einmal ein; jede Person verbindet sich danach mit dem eigenen NETbrain-Konto.
 
-Wer in NETbrain schon angemeldet ist, bestätigt nur mit dem Passwort. Auf der Zustimmungsseite steht, welches Programm anfragt und wohin die Antwort geht. Der Name stammt vom Programm selbst; maßgeblich ist die Adresse daneben. Das Recht zum Einreichen lässt sich dort abwählen.
+Wer in NETbrain schon angemeldet ist, bestätigt nur mit dem Passwort. Auf der Zustimmungsseite steht, welches Programm anfragt und wohin die Antwort geht. Der Name stammt vom Programm selbst; maßgeblich ist die Adresse daneben. Das Recht zum Einreichen ist dort nicht vorbelegt; wer es vergeben will, kreuzt es an.
 
 ### Verbindungen
 
@@ -1306,7 +1306,7 @@ Der Installer erkennt die vorhandene Installation, lässt die Daten stehen und w
 Eine bestimmte Version installieren Sie mit dem versionierten Link:
 
 ```
-curl -fsSL https://getnetbrain.netfactory.de/install.sh@0.7.5 | sudo bash
+curl -fsSL https://getnetbrain.netfactory.de/install.sh@0.7.6 | sudo bash
 ```
 
 ## Zurück auf die Vorversion
@@ -1642,6 +1642,24 @@ Die letzten Zeilen des Protokolls genügen, `Strg` + `C` beendet die Ausgabe. Un
 # Versionshinweise
 
 Was sich mit jeder Version geändert hat. Steht unter **Status** ein Hinweis, lesen Sie ihn vor dem Update; wie das Update selbst abläuft, steht unter [Aktualisieren](aktualisieren.html).
+
+## NETbrain 0.7.6
+
+**Stand:** 15. Dezember 2026
+
+**Status:** Keine Eingriffe nötig. NETbrain und der Container der Schnittstelle werden zusammen aktualisiert.
+Bestehende Verbindungen und Token behalten ihre Rechte; ein auf Ordner beschränktes Token liest keine offenen Fragen mehr.
+
+### Schnittstelle
+
+- **Einreichen wird bewusst vergeben.** Auf der Zustimmungsseite ist das Recht, Beiträge in den Eingang einzureichen,
+  nicht mehr vorangekreuzt. Wer es einem Programm geben will, kreuzt es an.
+- **Offene Fragen nur ohne Ordnerbeschränkung.** Offene Fragen gehören zu keinem Ordner. Ein Token oder eine Verbindung,
+  die auf einzelne Ordner beschränkt ist, liest sie deshalb nicht mehr.
+- **Erneuerung einer Verbindung.** Ein Erneuerungstoken, das NETbrain nie ausgestellt hat, beendet die Verbindung nicht
+  mehr. Wird ein bereits abgelöstes Token erneut vorgelegt, widerruft NETbrain die Verbindung wie bisher.
+- **Grenzen für Bilder.** Die Regeln der Schnittstelle und die Beschreibung des Werkzeugs zum Einreichen nennen jetzt,
+  wie viele Bilder ein Beitrag mitbringen darf und wie groß jedes sein darf.
 
 ## NETbrain 0.7.5
 

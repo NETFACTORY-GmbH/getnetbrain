@@ -63,7 +63,7 @@ Zwei weitere Datenarten sind einzeln freizugeben; die Vorgabe ist aus.
 | **Hausregeln der Aufbereitung** | Ihren Zusatz zur Aufbereitung aus **Administration → KI**: Wortwahl, Schreibweisen, Gliederung, Ton. | Token mit dem Recht zum Einreichen |
 | **Offene Fragen** | Fragen aus dem Chat, die das Firmenwissen nicht beantworten konnte, im Wortlaut der Nutzer, mit Häufigkeit und Datum. | Token eines Kontos mit der Rolle Wissenspflege |
 
-Offene Fragen sind nicht an Ordner gebunden: Sie können Themen nennen, deren Seiten nicht im Bereich liegen.
+Offene Fragen sind nicht an Ordner gebunden: Sie können Themen nennen, deren Seiten nicht im Bereich liegen. Ein Token oder eine Verbindung, die auf einzelne Ordner beschränkt ist, liest sie deshalb nicht.
 
 ## Hinweise beim Einschalten
 
@@ -130,7 +130,7 @@ Nach der Zustimmung schickt NETbrain den Browser an die Rückadresse des Program
 
 In einer Claude-Organisation trägt ein Verwalter den Connector einmal ein; jede Person verbindet sich danach mit dem eigenen NETbrain-Konto.
 
-Wer in NETbrain schon angemeldet ist, bestätigt nur mit dem Passwort. Auf der Zustimmungsseite steht, welches Programm anfragt und wohin die Antwort geht. Der Name stammt vom Programm selbst; maßgeblich ist die Adresse daneben. Das Recht zum Einreichen lässt sich dort abwählen.
+Wer in NETbrain schon angemeldet ist, bestätigt nur mit dem Passwort. Auf der Zustimmungsseite steht, welches Programm anfragt und wohin die Antwort geht. Der Name stammt vom Programm selbst; maßgeblich ist die Adresse daneben. Das Recht zum Einreichen ist dort nicht vorbelegt; wer es vergeben will, kreuzt es an.
 
 ### Verbindungen
 

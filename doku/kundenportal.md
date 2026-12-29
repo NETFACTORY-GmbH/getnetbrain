@@ -7,7 +7,8 @@ Mit dem Kundenportal geben Sie einzelne Wissensseiten für Ihre Kunden frei: Anl
 Das Portal ist ein **eigener, kleiner Container**. Er enthält keinen NETbrain-Code und hat keinen Zugriff auf Ihre Installation. NETbrain schiebt den freigegebenen Stand zu ihm hin — signiert mit einem Kopplungsschlüssel —, das Portal holt nichts ab. NETbrain muss das Portal also erreichen können, umgekehrt nicht.
 
 - Freigegeben wird **der Stand zum Zeitpunkt der Freigabe**. Ändert jemand die Seite danach, geht die Änderung nicht unbemerkt hinaus: NETbrain zeigt „die Seite wurde seitdem geändert“, und Sie veröffentlichen den neuen Stand bewusst.
-- Links zeigen nur auf ebenfalls freigegebene Seiten; Verweise auf Unveröffentlichtes werden zu Text. Nachweise, Anhänge und interne Angaben gehen nicht mit.
+- Links zeigen nur auf ebenfalls freigegebene Seiten; Verweise auf Unveröffentlichtes werden zu Text. Nachweise und Anhänge gehen nicht mit.
+- Freigegeben wird **der ganze Text der Seite** mit Titel, Kurzfassung und Abbildungen. Einzelne Abschnitte lassen sich nicht zurückhalten: Internes gehört auf eine eigene, nicht freigegebene Seite, die auf die Kundenseite verlinkt.
 - NETbrain gleicht bei jeder Freigabe und alle zehn Minuten ab. Läuft die Lizenz aus und gleicht NETbrain nicht mehr ab, verschwinden die Inhalte nach acht Tagen von selbst.
 
 ## Portal mit dem Installer einrichten

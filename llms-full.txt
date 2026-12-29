@@ -2,7 +2,7 @@
 
 > NETbrain ist eine Wissensplattform für Unternehmen von der NETFACTORY GmbH Internet Service (Fürstenau). Teams erfassen Firmenwissen, Kuratoren prüfen und geben es frei, alle finden es wieder – per Stichwortsuche ohne KI oder im KI-Chat. NETbrain läuft als Container auf dem Server des Kunden; der KI-Anbieter ist frei wählbar (eigenes Modell oder Cloud).
 
-Aktueller Stand: Version 0.7.6, Alpha in der Pilotphase. Sprache von Produkt und Dokumentation: Deutsch.
+Aktueller Stand: Version 0.7.7, Alpha in der Pilotphase. Sprache von Produkt und Dokumentation: Deutsch.
 
 ## Kurzfakten
 
@@ -27,7 +27,7 @@ Aktueller Stand: Version 0.7.6, Alpha in der Pilotphase. Sprache von Produkt und
 
 # NETbrain-Dokumentation
 
-Hier finden Sie alles, um NETbrain zu installieren, einzurichten, im Team zu nutzen und dauerhaft zu betreiben. Die Dokumentation beschreibt NETbrain 0.7.6.
+Hier finden Sie alles, um NETbrain zu installieren, einzurichten, im Team zu nutzen und dauerhaft zu betreiben. Die Dokumentation beschreibt NETbrain 0.7.7.
 
 <div class="karten">
 <a class="karte" href="installation.html"><b>In 45 Minuten startklar</b><span>Ein Befehl auf dem Server, danach führt ein Assistent im Browser durch die Einrichtung.</span></a>
@@ -137,7 +137,7 @@ Am Ende stehen das **Einrichtungs-Token** und die Adresse, unter der es weiterge
 Die Version steckt im Link:
 
 ```
-curl -fsSL https://getnetbrain.netfactory.de/install.sh@0.7.6 | sudo bash
+curl -fsSL https://getnetbrain.netfactory.de/install.sh@0.7.7 | sudo bash
 ```
 
 ### Proxy auf einem anderen Rechner
@@ -383,6 +383,8 @@ Im zweiten Schritt sehen Sie den Entwurf und können Titel, Kurzfassung, Tags, K
 
 ## Eine Wissensseite lesen
 
+Ein Klick auf eine Abbildung öffnet sie groß, ein weiterer zeigt sie in ihrer echten Größe. Escape schließt die Ansicht.
+
 Über dem Inhalt stehen Tags, wann die Seite geändert und geprüft wurde, wann die nächste Prüfung fällig ist und wer verantwortlich ist. Ist die Prüfung überfällig, steht es dabei.
 
 - **Originaldokument** — die eingereichte Datei, mit Vorschau, Herkunft und Prüfsumme (SHA-256).
@@ -463,7 +465,7 @@ Unter **Administration → Ordner** legen Administratoren fest, welche Ordner es
 - **Beschreibung** je Ordner: ein Satz dazu, was hineingehört.
 - **Neuer Ordner**: Pfad und Beschreibung eintragen. Im Firmenwissen erscheint er mit der ersten Seite, die darin veröffentlicht wird.
 - **Entfernen** geht nur bei Ordnern ohne Seiten. Seiten verschiebt diese Liste nie.
-- **Als JSON austauschen**: Struktur oder ein Beispiel herunterladen, anpassen und wieder einlesen. Der Import ergänzt die Struktur oder ersetzt sie.
+- **Als JSON austauschen**: Struktur oder ein Beispiel herunterladen, anpassen und wieder einlesen. Der Import ergänzt die Liste der Ordner und Beschreibungen oder ersetzt sie. Seiten bleiben, wo sie sind, und Ordner werden nicht umbenannt: Ein Ordner mit Seiten bleibt sichtbar, auch wenn er in der Datei fehlt; beim Ersetzen verliert er seine Beschreibung.
 
 ```json
 {
@@ -653,7 +655,8 @@ Mit dem Kundenportal geben Sie einzelne Wissensseiten für Ihre Kunden frei: Anl
 Das Portal ist ein **eigener, kleiner Container**. Er enthält keinen NETbrain-Code und hat keinen Zugriff auf Ihre Installation. NETbrain schiebt den freigegebenen Stand zu ihm hin — signiert mit einem Kopplungsschlüssel —, das Portal holt nichts ab. NETbrain muss das Portal also erreichen können, umgekehrt nicht.
 
 - Freigegeben wird **der Stand zum Zeitpunkt der Freigabe**. Ändert jemand die Seite danach, geht die Änderung nicht unbemerkt hinaus: NETbrain zeigt „die Seite wurde seitdem geändert“, und Sie veröffentlichen den neuen Stand bewusst.
-- Links zeigen nur auf ebenfalls freigegebene Seiten; Verweise auf Unveröffentlichtes werden zu Text. Nachweise, Anhänge und interne Angaben gehen nicht mit.
+- Links zeigen nur auf ebenfalls freigegebene Seiten; Verweise auf Unveröffentlichtes werden zu Text. Nachweise und Anhänge gehen nicht mit.
+- Freigegeben wird **der ganze Text der Seite** mit Titel, Kurzfassung und Abbildungen. Einzelne Abschnitte lassen sich nicht zurückhalten: Internes gehört auf eine eigene, nicht freigegebene Seite, die auf die Kundenseite verlinkt.
 - NETbrain gleicht bei jeder Freigabe und alle zehn Minuten ab. Läuft die Lizenz aus und gleicht NETbrain nicht mehr ab, verschwinden die Inhalte nach acht Tagen von selbst.
 
 ## Portal mit dem Installer einrichten
@@ -910,7 +913,7 @@ Ein Programm mit dem Recht zum Einreichen legt fertige Beiträge in den Eingang.
 
 Hat das Token das Recht, listet der MCP-Server zwei weitere Werkzeuge:
 
-- `beitrag_einreichen` — reicht einen Beitrag ein. Pflicht ist `text`; dazu `titel` für eine neue Seite oder `seite` für eine bestehende, auf Wunsch `art`, `kurzfassung`, `tags`, `beleg`, `ordner`, `kategorie` und `trotzdem_neu`.
+- `beitrag_einreichen` — reicht einen Beitrag ein. Pflicht ist `text`; dazu `titel` für eine neue Seite oder `seite` für eine bestehende, auf Wunsch `art`, `kurzfassung`, `tags`, `beleg`, `ordner`, `kategorie`, `bilder` und `trotzdem_neu`. Ein Bild aus dem Chat kann ein KI-Programm in der Regel nicht mitschicken, weil es die Bilddaten nicht erreicht: Dann den Beitrag ohne Bild einreichen und das Bild nach der Freigabe in der Seite einsetzen.
 - `einreichungen_auflisten` — zeigt die eigenen Einreichungen mit Stand: wartet, veröffentlicht, übernommen oder abgelehnt, bei einer Ablehnung mit Grund.
 
 ### Mit der REST-API
@@ -1306,7 +1309,7 @@ Der Installer erkennt die vorhandene Installation, lässt die Daten stehen und w
 Eine bestimmte Version installieren Sie mit dem versionierten Link:
 
 ```
-curl -fsSL https://getnetbrain.netfactory.de/install.sh@0.7.6 | sudo bash
+curl -fsSL https://getnetbrain.netfactory.de/install.sh@0.7.7 | sudo bash
 ```
 
 ## Zurück auf die Vorversion
@@ -1642,6 +1645,51 @@ Die letzten Zeilen des Protokolls genügen, `Strg` + `C` beendet die Ausgabe. Un
 # Versionshinweise
 
 Was sich mit jeder Version geändert hat. Steht unter **Status** ein Hinweis, lesen Sie ihn vor dem Update; wie das Update selbst abläuft, steht unter [Aktualisieren](aktualisieren.html).
+
+## NETbrain 0.7.7
+
+**Stand:** 29. Dezember 2026
+
+**Status:** Keine Eingriffe nötig. NETbrain und der Container der Schnittstelle werden zusammen aktualisiert. Empfohlen:
+die Ordnerrechte bestehender Verbindungen einmal prüfen (siehe „Für Administratoren“).
+
+### Wissen lesen
+
+- **Bilder groß ansehen.** Ein Klick auf eine Abbildung öffnet sie groß, ein weiterer zeigt sie in ihrer echten Größe.
+  Escape schließt die Ansicht. Das geht auf Wissensseiten, in der Vorschau beim Einwerfen und im Eingang.
+
+### Wissen pflegen
+
+- **Bildnummern bleiben stehen.** Wer Beschreibungen für mehrere Bilder nachträgt, sieht jedes Bild unter seiner festen
+  Nummer. Bisher rückten die übrigen nach jeder Beschreibung auf.
+- **Einarbeiten meldet, was nicht geht.** Ein Beitrag, der für das automatische Einarbeiten zu lang ist, wird nicht mehr
+  still gekürzt, sondern mit einem Hinweis abgelehnt. Auch eine abgebrochene Verbindung steht jetzt am Beitrag.
+- **Kein veralteter Entwurf mehr.** Nach dem Speichern einer Wissensseite löscht der Browser den Entwurf dazu. Bisher
+  konnte der Editor ihn später wieder anbieten.
+
+### Kundenportal
+
+- **Bilder in voller Größe.** Ein Klick auf ein Bild öffnet das Original, sobald das Portal neu abgeglichen ist.
+- **Klarer Hinweis bei der Freigabe.** Der Dialog sagt jetzt, dass der ganze Text einer Seite öffentlich wird. Internes
+  gehört auf eine eigene, nicht freigegebene Seite.
+
+### Schnittstelle
+
+- **Ordnerauswahl bleibt erhalten.** Nach einem falschen Passwort kam die Zustimmungsseite ohne die gewählten Ordner
+  zurück; wer dann zustimmte, gab den ganzen Bereich frei. Die Auswahl bleibt jetzt stehen. Ist ein gewählter Ordner
+  inzwischen weggefallen, fragt NETbrain nach, statt die Verbindung herzustellen.
+- **Bilder aus dem Chat.** Ein KI-Programm erreicht die Bilddaten meist nicht. Die Beschreibung des Werkzeugs sagt ihm
+  jetzt, dass es den Beitrag ohne Bild einreicht, die Stelle im Text benennt und darauf hinweist.
+
+### Für Administratoren
+
+- **Bestehende Verbindungen prüfen.** Das Update ändert keine Rechte. Unter Administration → Schnittstelle steht, welche
+  Ordner eine Verbindung liest. Liest eine den ganzen Bereich, obwohl sie beschränkt sein sollte: widerrufen und im
+  Programm neu verbinden.
+- **Leere Ordner** sind auf der Seite der Schnittstelle gekennzeichnet. Entfernen lassen sie sich unter
+  Administration → Ordner.
+- **Ordner als JSON einlesen.** Die Seite sagt jetzt, was der Import tut: Er ändert nur die Liste der Ordner und ihre
+  Beschreibungen. Seiten bleiben, wo sie sind, und Ordner werden nicht umbenannt.
 
 ## NETbrain 0.7.6
 

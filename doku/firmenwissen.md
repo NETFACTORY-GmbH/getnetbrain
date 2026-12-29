@@ -51,6 +51,8 @@ Im zweiten Schritt sehen Sie den Entwurf und können Titel, Kurzfassung, Tags, K
 
 ## Eine Wissensseite lesen
 
+Ein Klick auf eine Abbildung öffnet sie groß, ein weiterer zeigt sie in ihrer echten Größe. Escape schließt die Ansicht.
+
 Über dem Inhalt stehen Tags, wann die Seite geändert und geprüft wurde, wann die nächste Prüfung fällig ist und wer verantwortlich ist. Ist die Prüfung überfällig, steht es dabei.
 
 - **Originaldokument** — die eingereichte Datei, mit Vorschau, Herkunft und Prüfsumme (SHA-256).

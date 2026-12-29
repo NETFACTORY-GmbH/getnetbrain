@@ -2,6 +2,51 @@
 
 Was sich mit jeder Version geändert hat. Steht unter **Status** ein Hinweis, lesen Sie ihn vor dem Update; wie das Update selbst abläuft, steht unter [Aktualisieren](aktualisieren.html).
 
+## NETbrain 0.7.7
+
+**Stand:** 29. Dezember 2026
+
+**Status:** Keine Eingriffe nötig. NETbrain und der Container der Schnittstelle werden zusammen aktualisiert. Empfohlen:
+die Ordnerrechte bestehender Verbindungen einmal prüfen (siehe „Für Administratoren“).
+
+### Wissen lesen
+
+- **Bilder groß ansehen.** Ein Klick auf eine Abbildung öffnet sie groß, ein weiterer zeigt sie in ihrer echten Größe.
+  Escape schließt die Ansicht. Das geht auf Wissensseiten, in der Vorschau beim Einwerfen und im Eingang.
+
+### Wissen pflegen
+
+- **Bildnummern bleiben stehen.** Wer Beschreibungen für mehrere Bilder nachträgt, sieht jedes Bild unter seiner festen
+  Nummer. Bisher rückten die übrigen nach jeder Beschreibung auf.
+- **Einarbeiten meldet, was nicht geht.** Ein Beitrag, der für das automatische Einarbeiten zu lang ist, wird nicht mehr
+  still gekürzt, sondern mit einem Hinweis abgelehnt. Auch eine abgebrochene Verbindung steht jetzt am Beitrag.
+- **Kein veralteter Entwurf mehr.** Nach dem Speichern einer Wissensseite löscht der Browser den Entwurf dazu. Bisher
+  konnte der Editor ihn später wieder anbieten.
+
+### Kundenportal
+
+- **Bilder in voller Größe.** Ein Klick auf ein Bild öffnet das Original, sobald das Portal neu abgeglichen ist.
+- **Klarer Hinweis bei der Freigabe.** Der Dialog sagt jetzt, dass der ganze Text einer Seite öffentlich wird. Internes
+  gehört auf eine eigene, nicht freigegebene Seite.
+
+### Schnittstelle
+
+- **Ordnerauswahl bleibt erhalten.** Nach einem falschen Passwort kam die Zustimmungsseite ohne die gewählten Ordner
+  zurück; wer dann zustimmte, gab den ganzen Bereich frei. Die Auswahl bleibt jetzt stehen. Ist ein gewählter Ordner
+  inzwischen weggefallen, fragt NETbrain nach, statt die Verbindung herzustellen.
+- **Bilder aus dem Chat.** Ein KI-Programm erreicht die Bilddaten meist nicht. Die Beschreibung des Werkzeugs sagt ihm
+  jetzt, dass es den Beitrag ohne Bild einreicht, die Stelle im Text benennt und darauf hinweist.
+
+### Für Administratoren
+
+- **Bestehende Verbindungen prüfen.** Das Update ändert keine Rechte. Unter Administration → Schnittstelle steht, welche
+  Ordner eine Verbindung liest. Liest eine den ganzen Bereich, obwohl sie beschränkt sein sollte: widerrufen und im
+  Programm neu verbinden.
+- **Leere Ordner** sind auf der Seite der Schnittstelle gekennzeichnet. Entfernen lassen sie sich unter
+  Administration → Ordner.
+- **Ordner als JSON einlesen.** Die Seite sagt jetzt, was der Import tut: Er ändert nur die Liste der Ordner und ihre
+  Beschreibungen. Seiten bleiben, wo sie sind, und Ordner werden nicht umbenannt.
+
 ## NETbrain 0.7.6
 
 **Stand:** 15. Dezember 2026

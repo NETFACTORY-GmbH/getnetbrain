@@ -168,7 +168,7 @@ Ein Programm mit dem Recht zum Einreichen legt fertige Beiträge in den Eingang.
 
 Hat das Token das Recht, listet der MCP-Server zwei weitere Werkzeuge:
 
-- `beitrag_einreichen` — reicht einen Beitrag ein. Pflicht ist `text`; dazu `titel` für eine neue Seite oder `seite` für eine bestehende, auf Wunsch `art`, `kurzfassung`, `tags`, `beleg`, `ordner`, `kategorie` und `trotzdem_neu`.
+- `beitrag_einreichen` — reicht einen Beitrag ein. Pflicht ist `text`; dazu `titel` für eine neue Seite oder `seite` für eine bestehende, auf Wunsch `art`, `kurzfassung`, `tags`, `beleg`, `ordner`, `kategorie`, `bilder` und `trotzdem_neu`. Ein Bild aus dem Chat kann ein KI-Programm in der Regel nicht mitschicken, weil es die Bilddaten nicht erreicht: Dann den Beitrag ohne Bild einreichen und das Bild nach der Freigabe in der Seite einsetzen.
 - `einreichungen_auflisten` — zeigt die eigenen Einreichungen mit Stand: wartet, veröffentlicht, übernommen oder abgelehnt, bei einer Ablehnung mit Grund.
 
 ### Mit der REST-API

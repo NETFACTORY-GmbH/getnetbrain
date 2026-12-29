@@ -53,7 +53,7 @@ Unter **Administration → Ordner** legen Administratoren fest, welche Ordner es
 - **Beschreibung** je Ordner: ein Satz dazu, was hineingehört.
 - **Neuer Ordner**: Pfad und Beschreibung eintragen. Im Firmenwissen erscheint er mit der ersten Seite, die darin veröffentlicht wird.
 - **Entfernen** geht nur bei Ordnern ohne Seiten. Seiten verschiebt diese Liste nie.
-- **Als JSON austauschen**: Struktur oder ein Beispiel herunterladen, anpassen und wieder einlesen. Der Import ergänzt die Struktur oder ersetzt sie.
+- **Als JSON austauschen**: Struktur oder ein Beispiel herunterladen, anpassen und wieder einlesen. Der Import ergänzt die Liste der Ordner und Beschreibungen oder ersetzt sie. Seiten bleiben, wo sie sind, und Ordner werden nicht umbenannt: Ein Ordner mit Seiten bleibt sichtbar, auch wenn er in der Datei fehlt; beim Ersetzen verliert er seine Beschreibung.
 
 ```json
 {
